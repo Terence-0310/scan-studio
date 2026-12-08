@@ -1,0 +1,13 @@
+# Large deliverables are published as GitHub Release assets, not committed.
+*.apk
+*.aab
+*.mp4
+*.pptx
+*.pdf
+Đề tài.jpg
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.claude/
