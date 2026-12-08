@@ -193,7 +193,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     expect(find.text('GIAO DIỆN'), findsNothing);
-    expect(find.text('Chủ đề 10 · 5 công cụ chính'), findsOneWidget);
+    expect(find.text('Công cụ'), findsOneWidget);
   });
 
   testWidgets('Kết quả Wi-Fi: mật khẩu ẩn mặc định, bấm mới hiện', (

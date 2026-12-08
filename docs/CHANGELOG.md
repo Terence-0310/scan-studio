@@ -18,6 +18,15 @@ Chi tiết và số liệu: [FINAL_AUDIT_REPORT.md](FINAL_AUDIT_REPORT.md).
 - Xuất CSV: ô bắt đầu bằng `= + - @` được thêm dấu `'` để Excel không chạy như công thức (CSV injection). Thêm 1 test.
 - Bỏ quyền `INTERNET` khai báo trong manifest của app (một số thư viện vẫn tự gộp quyền này, xem KNOWN_LIMITATIONS).
 
+### Giao diện gọn như app thật
+- Bỏ chữ dưới các nút icon trên màn quét mã (Thư viện / Đèn / Đổi camera); tên nút chuyển vào tooltip và nhãn trình đọc màn hình.
+- Bỏ nhãn "ĐỀ TÀI N", tiêu đề "Đề tài N", chip tên package trên banner, emoji ở lời chào, dòng "Chủ đề 10" ở splash.
+  - Thông tin đề tài/package vẫn có ở nút ⓘ, Chế độ báo cáo và Cài đặt.
+- Camera không còn tiêu đề (như app camera chuẩn); màn quét mã có tiêu đề "Quét mã".
+- Mô tả công cụ viết theo lời người dùng; bỏ các ghi chú kỹ thuật ("ngưỡng Otsu", "on-device", "gọi 1 hàm"...).
+- Cảnh báo thiếu Play Store chỉ hiện khi có vấn đề, viết ngắn gọn.
+- Tuỳ chọn giao diện "Hệ thống" đổi thành "Tự động" (không bị rớt dòng).
+
 ### Dọn dẹp
 - Bỏ dependency `cupertino_icons` không dùng; bỏ comment mẫu trong `pubspec.yaml`.
 - Bỏ code chết: `documentsRepo`, `isReady`, `pdfExists`, nhánh thử lại lỗi audio không bao giờ chạy.

@@ -390,7 +390,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
           return Padding(
             padding: const EdgeInsets.only(bottom: 6),
             child: Text(
-              '${shown.length} kết quả · nhấn giữ để chọn nhiều',
+              '${shown.length} kết quả',
               style: TextStyle(color: p.textMuted, fontSize: 12),
             ),
           );

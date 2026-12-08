@@ -121,7 +121,7 @@ void main() {
     );
     await tester.pumpWidget(const ScanStudioApp(home: HomeShell()));
     await tester.pumpAndSettle();
-    expect(find.text('Chủ đề 10 · 5 công cụ chính'), findsOneWidget);
+    expect(find.text('Công cụ'), findsOneWidget);
 
     await tester.tap(find.text('Lịch sử').last);
     await tester.pumpAndSettle();

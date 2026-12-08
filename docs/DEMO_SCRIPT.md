@@ -58,7 +58,7 @@
 
 1. Thẻ **Simple Barcode Scanner** → đọc thẻ **tình trạng engine**:
    - Có Play Store → bấm **Quét 1 lần**, quét mã thật.
-   - Không có Play Store → giải thích vì sao không nhận diện. Mở bản web (Chrome) và quét bằng webcam. Nút "Dùng thử Mobile Scanner (engine khác)" chỉ để so sánh và ghi rõ là engine khác.
+   - Không có Play Store → giải thích vì sao không nhận diện. Mở bản web (Chrome) và quét bằng webcam. Nút "Dùng máy quét khác" chuyển sang Mobile Scanner (engine khác) để so sánh.
 2. Nói về **quét liên tục (stream)**: mỗi lúc chỉ 1 phiên; kết quả huỷ không được lưu; định dạng ghi `KHÔNG RÕ` vì package không trả về loại mã.
 
 ## 7. Lịch sử – 45 giây
@@ -73,7 +73,7 @@
    - Mỗi đề tài có 14 mục (giới thiệu → câu hỏi vấn đáp).
    - Code mẫu trích nguyên văn từ mã nguồn.
 2. **So sánh 3 package quét mã**, **Câu hỏi vấn đáp**.
-3. Đổi giao diện **Sáng / Tối / Hệ thống**.
+3. Đổi giao diện **Sáng / Tối / Tự động**.
 
 ## 9. Kết thúc
 

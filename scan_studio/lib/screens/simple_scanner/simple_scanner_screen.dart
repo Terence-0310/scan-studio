@@ -264,11 +264,6 @@ class _SimpleScannerScreenState extends State<SimpleScannerScreen>
                         setState(() => _cameraFace = s.first),
                   ),
                 ),
-                const SizedBox(height: 10),
-                Text(
-                  'Nút đèn flash nằm trên màn hình quét của package.',
-                  style: TextStyle(color: context.p.textMuted, fontSize: 12.5),
-                ),
               ],
             ),
           ),
@@ -318,12 +313,7 @@ class _SimpleScannerScreenState extends State<SimpleScannerScreen>
                 ),
               ),
             ),
-        ] else
-          const InfoNote(
-            text:
-                'Chỉ với 1 hàm SimpleBarcodeScanner.scanBarcode() là có ngay '
-                'màn hình quét hoàn chỉnh; kết quả trả về dạng String.',
-          ),
+        ],
       ],
     );
   }
@@ -331,38 +321,22 @@ class _SimpleScannerScreenState extends State<SimpleScannerScreen>
   /// Thẻ tình trạng engine native của package trên thiết bị hiện tại.
   Widget _engineStatus(bool unavailable) {
     final play = _play;
-    if (play == null) {
-      return const InfoNote(text: 'Đang kiểm tra Google Play Services...');
-    }
-    if (!play.checked) {
-      return InfoNote(
-        text: 'Không kiểm tra được Play Services: ${play.detail}',
-      );
-    }
-    if (!unavailable) {
-      return const InfoNote(
-        icon: Icons.verified_rounded,
-        text:
-            'Thiết bị có Google Play Services và Play Store — package tải '
-            'được module nhận diện mã.',
-      );
+    // Chỉ hiện khi có vấn đề; máy bình thường thì không cần ghi chú gì.
+    if (play == null || !play.checked || !unavailable) {
+      return const SizedBox.shrink();
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        InfoNote(
+        const InfoNote(
           warning: true,
           text:
-              'Thiết bị này ${play.hasPlayStore ? 'có' : 'KHÔNG có'} Play Store'
-              '${play.servicesAvailable ? '' : ' và Play Services chưa sẵn sàng'}. '
-              'Trên Android, simple_barcode_scanner dùng module Google Mobile '
-              'Vision tải qua Play Services nên có thể mở camera nhưng KHÔNG '
-              'nhận diện được mã. Hãy demo trên điện thoại thật có Play Store, '
-              'hoặc bản Web (thư mục simple_scanner_web) bằng webcam.',
+              'Máy chưa có Google Play Services / Play Store nên công cụ này '
+              'có thể mở camera nhưng không nhận diện được mã.',
         ),
         const SizedBox(height: 10),
         SecondaryButton(
-          label: 'Dùng thử Mobile Scanner (engine khác)',
+          label: 'Dùng máy quét khác',
           icon: Icons.swap_horiz_rounded,
           onPressed: () => HomeScreen.openFeature(context, features[2]),
         ),

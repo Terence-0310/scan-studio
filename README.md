@@ -34,7 +34,7 @@
   - 5 chủ đề × 14 mục, code trích nguyên văn từ mã nguồn.
   - Bảng so sánh, 36 câu hỏi vấn đáp, bộ mã mẫu offline.
   - **Kiểm tra khả năng demo** ngay trên máy.
-- Giao diện Material 3 **Sáng / Tối / Hệ thống**, font Be Vietnam Pro.
+- Giao diện Material 3 **Sáng / Tối / Tự động**, font Be Vietnam Pro.
 
 ## Ảnh chụp màn hình
 

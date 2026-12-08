@@ -375,9 +375,7 @@ class _DocumentScannerScreenState extends State<DocumentScannerScreen> {
                 icon: Icons.description_outlined,
                 color: feature.colors.last,
                 title: 'Chưa có trang nào',
-                subtitle:
-                    'Bấm "Quét tài liệu" để thêm trang đầu tiên.\n'
-                    'Tài liệu đã lưu nằm ở tab "Tài liệu".',
+                subtitle: 'Bấm "Quét tài liệu" để bắt đầu.',
               ),
             )
           else
@@ -394,7 +392,7 @@ class _DocumentScannerScreenState extends State<DocumentScannerScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const FieldLabel('Engine xử lý'),
+          const FieldLabel('Chế độ quét'),
           SizedBox(
             width: double.infinity,
             child: SegmentedButton<DocEngine>(
@@ -418,10 +416,9 @@ class _DocumentScannerScreenState extends State<DocumentScannerScreen> {
           const SizedBox(height: 10),
           Text(
             _engine == DocEngine.googleMlKit
-                ? 'Giao diện quét của Google: tự dò viền, cắt, lọc. '
-                      'Cần Google Play Services + Play Store để tải module.'
-                : 'Chạy offline trong app: tự dò viền (ngưỡng Otsu), kéo 4 góc, '
-                      'nắn phối cảnh, 4 bộ lọc.',
+                ? 'Trình quét của Google: tự dò viền, cắt và làm phẳng.'
+                : 'Xử lý ngay trên máy, không cần mạng: tự dò viền, '
+                      'chỉnh 4 góc, 4 bộ lọc.',
             style: TextStyle(color: p.textSoft, fontSize: 13, height: 1.4),
           ),
           if (_engine == DocEngine.googleMlKit &&
@@ -432,10 +429,8 @@ class _DocumentScannerScreenState extends State<DocumentScannerScreen> {
             InfoNote(
               warning: true,
               text:
-                  'Thiết bị này ${play.hasPlayStore ? '' : 'không có Google Play Store, '}'
-                  '${play.servicesAvailable ? '' : 'Google Play Services chưa sẵn sàng, '}'
-                  'nên ML Kit Document Scanner nhiều khả năng không tải được '
-                  'module. Hãy dùng engine "Tích hợp" hoặc điện thoại thật.',
+                  'Máy chưa có Google Play Services / Play Store nên trình quét '
+                  'của Google có thể không chạy. Hãy chọn "Tích hợp".',
             ),
           ],
           AnimatedSize(

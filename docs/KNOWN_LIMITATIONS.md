@@ -6,7 +6,7 @@ Liệt kê trung thực những gì app **chưa làm được** hoặc **phụ t
 
 | Thành phần | Cần gì | Khi thiếu thì app làm gì |
 | --- | --- | --- |
-| `simple_barcode_scanner` (Android) | Module quét mã tải qua Google Play Services | App kiểm tra bằng `GoogleApiAvailability` và gói Play Store. Kết quả hiện trên thẻ tình trạng engine. Nút **"Dùng thử Mobile Scanner (engine khác)"** ghi rõ là engine khác; app không bao giờ tự thay engine. |
+| `simple_barcode_scanner` (Android) | Module quét mã tải qua Google Play Services | App kiểm tra bằng `GoogleApiAvailability` và gói Play Store. Kết quả hiện trên thẻ tình trạng engine. Nút **"Dùng máy quét khác"** mở Mobile Scanner (engine khác); app không bao giờ tự thay engine. |
 | `google_mlkit_document_scanner` | Module Document Scanner tải qua Google Play | Mặc định chọn **engine tích hợp**. Nếu người dùng vẫn chọn engine Google và lỗi, app báo lỗi rõ ràng. |
 
 Emulator image *Google APIs* (không Play Store), như AVD `HUTECH_Pixel_API36` dùng khi phát triển, rơi vào trường hợp trên. Trên điện thoại thật có Play Store, cả hai chạy bình thường.

@@ -15,24 +15,24 @@ Mọi số liệu dưới đây đều đo thật trong lần rà soát này. M�
 | Chỉ số | Trước rà soát (commit 8591a40) | Sau rà soát |
 | --- | --- | --- |
 | File Dart trong `lib/` | 44 | 44 |
-| Số dòng `lib/` | 12 262 | 12 277 |
-| Số dòng `lib/` + `test/` + `integration_test/` | 13 692 | 13 720 |
+| Số dòng `lib/` | 12 262 | 12 153 |
+| Số dòng `lib/` + `test/` + `integration_test/` | 13 692 | 13 596 |
 | Dependency (không tính Flutter SDK) | 20 | 19 (bỏ `cupertino_icons`) |
 | Số dòng `pubspec.yaml` | 137 | 70 (bỏ comment mẫu) |
 | `flutter analyze` | No issues | No issues |
 | Test tự động trên máy tính | 146 đạt | **147 đạt** (thêm test chống CSV injection) |
 | Integration test trên emulator | 4 đạt | 4 đạt |
 | Độ phủ dòng (`flutter test --coverage`) | không đo | 47,2 % (2 132 / 4 515 dòng) |
-| APK release | 79 319 300 byte | 79 301 866 byte (75,6 MB) |
+| APK release | 79 319 300 byte | 79 301 762 byte (75,6 MB) |
 | Thời gian build release | — | 184 s sau `flutter clean`; 81 s build lại |
 | Thời gian build debug sau `flutter clean` | — | 146 s |
 | Khởi động nguội (release, `am start -W`) | — | 2 876 ms |
 | ML Kit nhận diện ảnh mẫu (release) | — | 159–205 ms/ảnh |
 | `dart format` | 4 file chưa chuẩn | 0 file cần sửa |
 
-Số dòng `lib/` tăng 15 dòng: phần code thêm vào (khoá chống bấm đúp, xử lý lỗi, xoá file tạm) nhiều hơn phần code chết đã xoá.
+Số dòng `lib/` giảm 109 dòng. Phần sửa lỗi (khoá chống bấm đúp, xử lý lỗi, xoá file tạm) thêm code, nhưng phần dọn code chết và bỏ chú thích giao diện (mục B5) bớt nhiều hơn.
 
-SHA-256 của `ScanStudio.apk` cuối: `236db359410e1c5bcaf3260fb313bb84e52174f9454dafd542c1f53a32284699`.
+SHA-256 của `ScanStudio.apk` cuối: `f4d714d67748792b2818164c107dadb67681651c67640dfd658b261440f59ef6`.
 
 ---
 
@@ -76,6 +76,21 @@ SHA-256 của `ScanStudio.apk` cuối: `236db359410e1c5bcaf3260fb313bb84e52174f9
   - slide web, SLIDE_CONTENT, PPTX/PDF.
 - Đoạn code Document Scanner trong báo cáo, slide và `report_content.dart` khớp code mới (`report_content_test` kiểm tra).
 - CHANGELOG có mục "Rà soát cuối". KNOWN_LIMITATIONS có thêm mục "Quyền và file tạm".
+
+### B5. Giao diện gọn như app thật + camera laptop
+- Bỏ các chú thích không cần thiết:
+  - chữ dưới nút icon ở màn quét mã (chuyển vào tooltip + nhãn trình đọc màn hình);
+  - nhãn "ĐỀ TÀI N", tiêu đề "Đề tài N", chip tên package trên banner;
+  - emoji ở lời chào, dòng "Chủ đề 10" ở splash;
+  - ghi chú kỹ thuật ("ngưỡng Otsu", "on-device", "gọi 1 hàm", "nút flash nằm trên màn hình quét của package").
+- Thông tin đề tài và package **vẫn còn** ở nút ⓘ, Chế độ báo cáo và Cài đặt để phục vụ chấm điểm.
+- Mô tả 5 công cụ viết lại theo lời người dùng. Tuỳ chọn giao diện "Hệ thống" đổi thành "Tự động".
+- 2 test dùng tiêu đề mục cũ làm dấu hiệu nhận ra Trang chủ được đổi sang tiêu đề mới "Công cụ"; hành vi được kiểm không đổi.
+- Camera laptop: AVD đã đặt `hw.camera.back = webcam0`, nhưng lúc rà soát emulator được mở với `-camera-back emulated` nên chỉ thấy cảnh giả lập. Mở lại với webcam:
+  - camera mở được, preview chạy trực tiếp (2 lần chụp cách 2 giây khác nhau, chỉ đo số liệu, không xem hay lưu hình);
+  - Mobile Scanner mở được; nút đèn tự vô hiệu vì webcam không có đèn.
+  - Quét QR thật bằng webcam: **NOT VERIFIED** (cần người cầm mã QR trước webcam).
+- Ảnh chụp màn hình trong slide và README là giao diện **trước** khi bỏ chú thích.
 
 ---
 

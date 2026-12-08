@@ -45,9 +45,7 @@ class DocumentsScreen extends StatelessWidget {
                       icon: Icons.folder_open_rounded,
                       color: AppColors.document.last,
                       title: 'Chưa có tài liệu nào',
-                      subtitle:
-                          'Tài liệu quét bằng Đề tài 5 được lưu ở đây,\n'
-                          'mở lại được kể cả sau khi tắt ứng dụng.',
+                      subtitle: 'Tài liệu bạn quét sẽ được lưu ở đây.',
                     ),
                     PrimaryButton(
                       label: 'Quét tài liệu',

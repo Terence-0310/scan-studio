@@ -45,7 +45,7 @@ final features = <Feature>[
     title: 'Camera',
     packageName: 'camera',
     source: ScanSource.camera,
-    shortDesc: 'Chụp ảnh, quay video, flash, zoom, đổi camera',
+    shortDesc: 'Chụp ảnh và quay video',
     icon: Icons.photo_camera_rounded,
     colors: AppColors.camera,
     highlights: const [
@@ -62,7 +62,7 @@ final features = <Feature>[
     title: 'Simple Barcode Scanner',
     packageName: 'simple_barcode_scanner',
     source: ScanSource.simple,
-    shortDesc: 'Gọi 1 hàm là có màn hình quét hoàn chỉnh',
+    shortDesc: 'Quét nhanh mã QR và mã vạch',
     icon: Icons.qr_code_2_rounded,
     colors: AppColors.simple,
     highlights: const [
@@ -79,7 +79,7 @@ final features = <Feature>[
     title: 'Mobile Scanner',
     packageName: 'mobile_scanner',
     source: ScanSource.mobile,
-    shortDesc: 'Quét realtime, vùng quét, đèn, zoom, ảnh thư viện',
+    shortDesc: 'Quét trực tiếp, bật đèn, quét từ ảnh',
     icon: Icons.qr_code_scanner_rounded,
     colors: AppColors.mobile,
     highlights: const [
@@ -96,7 +96,7 @@ final features = <Feature>[
     title: "Google's ML Kit Barcode",
     packageName: 'google_mlkit_barcode_scanning',
     source: ScanSource.mlkit,
-    shortDesc: 'Nhận diện nhiều mã trong ảnh + khung bao + dữ liệu',
+    shortDesc: 'Tìm mọi mã trong một bức ảnh',
     icon: Icons.auto_awesome_rounded,
     colors: AppColors.mlkit,
     highlights: const [
@@ -113,7 +113,7 @@ final features = <Feature>[
     title: 'Document Scanner',
     packageName: 'google_mlkit_document_scanner',
     source: ScanSource.document,
-    shortDesc: 'Quét tài liệu, tự cắt viền, lọc màu, xuất PDF',
+    shortDesc: 'Quét giấy tờ và lưu thành PDF',
     icon: Icons.document_scanner_rounded,
     colors: AppColors.document,
     highlights: const [

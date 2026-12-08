@@ -66,7 +66,7 @@ class HomeScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            '${_greeting()} 👋',
+                            _greeting(),
                             style: TextStyle(color: p.textSoft, fontSize: 15),
                           ),
                           const SizedBox(height: 2),
@@ -159,9 +159,7 @@ class HomeScreen extends StatelessWidget {
           // ---------------------------------------------------------- 5 đề tài
           const SliverPadding(
             padding: EdgeInsets.fromLTRB(20, 26, 20, 0),
-            sliver: SliverToBoxAdapter(
-              child: SectionTitle('Chủ đề 10 · 5 công cụ chính'),
-            ),
+            sliver: SliverToBoxAdapter(child: SectionTitle('Công cụ')),
           ),
           SliverPadding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -359,25 +357,6 @@ class _QuickScanBanner extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 4,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: .18),
-                        borderRadius: BorderRadius.circular(30),
-                      ),
-                      child: const Text(
-                        'Mobile Scanner',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 11.5,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 12),
                     const Text(
                       'Quét nhanh',
                       style: TextStyle(
@@ -460,16 +439,6 @@ class _FeatureTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  'ĐỀ TÀI ${feature.index}',
-                  style: TextStyle(
-                    color: feature.colors.last,
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: .8,
-                  ),
-                ),
-                const SizedBox(height: 2),
                 Text(
                   feature.title,
                   style: const TextStyle(

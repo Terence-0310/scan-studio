@@ -248,7 +248,7 @@ class _MobileScannerScreenState extends State<MobileScannerScreen> {
           backgroundColor: Colors.transparent,
           foregroundColor: Colors.white,
           systemOverlayStyle: SystemUiOverlayStyle.light,
-          title: Text('Đề tài ${feature.index} · ${feature.title}'),
+          title: const Text('Quét mã'),
           actions: [
             FeatureInfoButton(feature: feature),
             const SizedBox(width: 4),
@@ -329,8 +329,8 @@ class _MobileScannerScreenState extends State<MobileScannerScreen> {
                     _success
                         ? 'Đã nhận diện · ${_lastFormat ?? ''}'
                         : (_continuous
-                              ? 'Quét liên tục · đưa lần lượt từng mã vào khung'
-                              : 'Đưa mã QR / mã vạch vào giữa khung'),
+                              ? 'Đưa lần lượt từng mã vào khung'
+                              : 'Đưa mã vào giữa khung'),
                     textAlign: TextAlign.center,
                     style: const TextStyle(
                       color: Colors.white,
@@ -499,36 +499,27 @@ class _RoundButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Material(
-          color: active ? color : Colors.black.withValues(alpha: .55),
-          shape: const CircleBorder(),
-          child: InkWell(
-            customBorder: const CircleBorder(),
-            onTap: onTap,
-            child: SizedBox(
-              width: 60,
-              height: 60,
-              child: Icon(
-                icon,
-                color: onTap == null ? Colors.white38 : Colors.white,
-                semanticLabel: label,
-              ),
+    // Chỉ hiện icon như app camera chuẩn; tên nút nằm ở tooltip (nhấn giữ)
+    // và semanticLabel cho trình đọc màn hình.
+    return Tooltip(
+      message: label,
+      child: Material(
+        color: active ? color : Colors.black.withValues(alpha: .55),
+        shape: const CircleBorder(),
+        child: InkWell(
+          customBorder: const CircleBorder(),
+          onTap: onTap,
+          child: SizedBox(
+            width: 60,
+            height: 60,
+            child: Icon(
+              icon,
+              color: onTap == null ? Colors.white38 : Colors.white,
+              semanticLabel: label,
             ),
           ),
         ),
-        const SizedBox(height: 6),
-        Text(
-          label,
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ],
+      ),
     );
   }
 }

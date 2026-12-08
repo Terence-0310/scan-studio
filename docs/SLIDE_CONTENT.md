@@ -201,7 +201,7 @@ _results[f] = await DocProcessing.warp(
 - Kết quả quét an toàn – Không tự mở gì; liên kết phải xác nhận, chỉ nhận http/https; mật khẩu Wi‑Fi bị che ở mọi danh sách
 - Chế độ báo cáo – 5 chủ đề × 14 mục, code trích nguyên văn (có test đối chiếu), bảng so sánh, 36 câu hỏi vấn đáp
 - Kiểm tra khả năng demo – Đạt / Lưu ý / Lỗi / Chưa KT; không ghi “Đạt” cho mục chưa thực sự chạy
-- Giao diện – Material 3 Sáng / Tối / Hệ thống, font Be Vietnam Pro; splash và onboarding dựa trên repo của afgprogrammer (Apache-2.0)
+- Giao diện – Material 3 Sáng / Tối / Tự động, font Be Vietnam Pro; splash và onboarding dựa trên repo của afgprogrammer (Apache-2.0)
 
 Ảnh: Kết quả mã Wi-Fi: tên mạng hiện rõ, mật khẩu bị che bằng dấu chấm; Chế độ báo cáo: danh sách 5 chủ đề, bảng so sánh, câu hỏi vấn đáp, bộ mã mẫu offline.
 

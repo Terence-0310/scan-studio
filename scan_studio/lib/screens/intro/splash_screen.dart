@@ -211,19 +211,7 @@ class _SplashScreenState extends State<SplashScreen>
                         ),
                       ),
                     ),
-                    const SizedBox(height: 10),
-                    FadeAnimation(
-                      1.45,
-                      Text(
-                        'Chủ đề 10 • Quét mã / Camera',
-                        style: TextStyle(
-                          color: AppColors.primary.withValues(alpha: .9),
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 140),
+                    const SizedBox(height: 164),
                     FadeAnimation(
                       1.6,
                       AnimatedBuilder(

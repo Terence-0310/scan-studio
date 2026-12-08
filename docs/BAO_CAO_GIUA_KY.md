@@ -80,7 +80,7 @@ App chạy **hoàn toàn offline**: không cần đăng nhập, không gửi d�
 | F6 | Lịch sử: tìm kiếm, lọc theo ngày/công cụ/yêu thích, xoá 1/nhiều/tất cả, xuất CSV/JSON |
 | F7 | Kho tài liệu: đổi tên, sắp xếp/xoá trang, xem trước, chia sẻ PDF |
 | F8 | Kết quả: nhận diện loại nội dung, hành động phù hợp, xác nhận trước khi mở ra ngoài |
-| F9 | Giao diện Sáng/Tối/Hệ thống, onboarding lần đầu, chế độ báo cáo, kiểm tra khả năng demo |
+| F9 | Giao diện Sáng/Tối/Tự động, onboarding lần đầu, chế độ báo cáo, kiểm tra khả năng demo |
 
 ### 2.2. Yêu cầu phi chức năng
 

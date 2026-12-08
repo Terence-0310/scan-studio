@@ -444,8 +444,8 @@ class FeatureScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // Thẻ hero bên dưới đã đóng vai trò tiêu đề lớn → AppBar để trống.
       appBar: AppBar(
-        title: Text('Đề tài ${feature.index}'),
         actions: [
           FeatureInfoButton(feature: feature),
           const SizedBox(width: 4),
@@ -520,47 +520,17 @@ class FeatureHero extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    children: [
-                      Hero(
-                        tag: 'feature-icon-${feature.index}',
-                        child: Container(
-                          width: 48,
-                          height: 48,
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: .22),
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                          child: Icon(feature.icon, color: Colors.white),
-                        ),
+                  Hero(
+                    tag: 'feature-icon-${feature.index}',
+                    child: Container(
+                      width: 48,
+                      height: 48,
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: .22),
+                        borderRadius: BorderRadius.circular(14),
                       ),
-                      const SizedBox(width: 12),
-                      const Spacer(),
-                      Flexible(
-                        flex: 100,
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 5,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Colors.black.withValues(alpha: .15),
-                            borderRadius: BorderRadius.circular(30),
-                          ),
-                          child: Text(
-                            feature.packageName,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 11.5,
-                              fontFamily: 'monospace',
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
+                      child: Icon(feature.icon, color: Colors.white),
+                    ),
                   ),
                   const SizedBox(height: 18),
                   Text(
@@ -601,7 +571,7 @@ class FeatureInfoButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return IconButton(
-      tooltip: 'Giới thiệu package',
+      tooltip: 'Giới thiệu',
       color: color,
       icon: const Icon(Icons.info_outline_rounded),
       onPressed: () => showFeatureInfo(context, feature),

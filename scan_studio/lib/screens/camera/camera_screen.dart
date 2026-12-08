@@ -464,7 +464,7 @@ class _CameraScreenState extends State<CameraScreen>
         backgroundColor: Colors.transparent,
         foregroundColor: Colors.white,
         systemOverlayStyle: SystemUiOverlayStyle.light,
-        title: Text('Đề tài ${feature.index} · ${feature.title}'),
+        // Như app camera chuẩn: không tiêu đề, chỉ các nút điều khiển.
         actions: [
           if (!_videoMode)
             IconButton(

@@ -55,7 +55,9 @@ cd /d S:\scan_studio
   - `simple_barcode_scanner` mở được camera nhưng không nhận diện. App phát hiện điều này và hiện trạng thái engine.
   - `google_mlkit_document_scanner` không mở được. App tự chọn engine tích hợp.
 - Muốn chạy đủ cả 5 engine của Google: dùng điện thoại thật có Play Store, hoặc AVD image **Google Play** đã đăng nhập.
-- Camera của emulator: cấu hình trong AVD (`hw.camera.back` = `emulated` / `webcam0`). Có thể khởi động tạm với `-camera-back emulated` để dùng cảnh 3D giả lập, không bật webcam.
+- Camera của emulator: AVD `HUTECH_Pixel_API36` đặt camera sau là webcam laptop (`hw.camera.back = webcam0`). Mở emulator bình thường (Android Studio → Device Manager) là quét QR bằng webcam được.
+  - Nếu camera chỉ hiện cảnh 3D giả lập, emulator đang chạy với `-camera-back emulated`: tắt emulator rồi mở lại không kèm cờ này, hoặc chạy `emulator -avd HUTECH_Pixel_API36 -camera-back webcam0`.
+  - Kiểm tra webcam có được nhận: `emulator -webcam-list`. Đóng các app khác đang dùng webcam (Zoom, Teams, Camera...) trước khi mở emulator.
 - Ảnh mẫu để quét nằm trong app: **Cài đặt → Bộ mã mẫu offline**, và chip "Ảnh mẫu" ở màn hình ML Kit.
 
 ## 5. Bản web (chủ đề 2)

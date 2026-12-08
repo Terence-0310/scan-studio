@@ -113,7 +113,7 @@ class SettingsScreen extends StatelessWidget {
                         ButtonSegment(
                           value: ThemeMode.system,
                           icon: Icon(Icons.brightness_auto_rounded, size: 18),
-                          label: Text('Hệ thống'),
+                          label: Text('Tự động'),
                         ),
                       ],
                       selected: {mode},

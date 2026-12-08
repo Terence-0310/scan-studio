@@ -360,7 +360,7 @@ class _MlKitScannerScreenState extends State<MlKitScannerScreen> {
                 ),
                 if (_elapsed != null)
                   Tag(
-                    '${_elapsed!.inMilliseconds} ms · on-device',
+                    '${_elapsed!.inMilliseconds} ms',
                     color: AppColors.success,
                   ),
               ],
@@ -389,15 +389,6 @@ class _MlKitScannerScreenState extends State<MlKitScannerScreen> {
                         colors: feature.colors,
                       )
                     : null,
-              ),
-            ),
-          if (_barcodes.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.only(top: 4),
-              child: Text(
-                'Chạm vào thẻ để làm nổi khung tương ứng trên ảnh.',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: p.textMuted, fontSize: 12.5),
               ),
             ),
         ],
