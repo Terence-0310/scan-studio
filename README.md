@@ -65,7 +65,7 @@
   </tr>
 </table>
 
-Video demo bản 1.0 (4 phút 29 giây) nằm trong mục [Releases](https://github.com/Terence-0310/scan-studio/releases/tag/v1.0.0).
+APK, video demo (6 phút 31 giây) và slide thuyết trình (PPTX/PDF) nằm trong [Release v2.0.0](https://github.com/Terence-0310/scan-studio/releases/tag/v2.0.0).
 
 ## Chạy nhanh trên Windows
 

@@ -17,7 +17,7 @@ Bản đầy đủ: [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md). Trang này là b
 | 2 | Quét nhanh (Mobile Scanner) → Thư viện → ảnh nhiều mã | Chọn mã; mở liên kết phải xác nhận |
 | 3 | Document Scanner (engine Tích hợp) | Dò 4 góc, bộ lọc, 2 trang, đặt tên, xem PDF, tab Tài liệu |
 | 4 | Camera | Hẹn giờ, chạm lấy nét, VIDEO (micro tuỳ chọn), phát lại |
-| 5 | Simple Barcode Scanner | Thẻ tình trạng engine; demo bản web nếu máy không có Play Store |
+| 5 | Simple Barcode Scanner | Cảnh báo khi máy thiếu Play Services; demo bản web nếu máy không có Play Store |
 | 6 | Lịch sử | Tìm kiếm, lọc, chọn nhiều, xuất CSV |
 | 7 | Cài đặt → Chế độ báo cáo | 14 mục mỗi chủ đề, bảng so sánh, câu hỏi vấn đáp |
 

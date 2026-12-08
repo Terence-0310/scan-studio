@@ -107,7 +107,7 @@ SHA-256 của `ScanStudio.apk` cuối: `dc6bb4c504e385ce15607636079e04e1b9dabff4
 | | | Từ chối quyền camera → thông báo + "Thử lại", không lặp hộp thoại; cho phép → camera mở | **PASS** |
 | | | Đưa app xuống nền rồi mở lại → preview hoạt động, logcat không có lỗi camera | **PASS** |
 | | | Camera thật, đèn flash thật | **NOT VERIFIED** (emulator) |
-| 2 | `simple_barcode_scanner` | Thẻ tình trạng báo đúng "không có Play Store"; mở màn hình quét của package; Huỷ → quay về, không tạo kết quả giả | **PASS** |
+| 2 | `simple_barcode_scanner` | Cảnh báo đúng "không có Play Store"; mở màn hình quét của package; Huỷ → quay về, không tạo kết quả giả | **PASS** |
 | | | Nhận diện mã | **BLOCKED** (cần Google Play Services) |
 | 3 | `mobile_scanner` | Ảnh thư viện 4 mã → bảng chọn đủ 4 mã; chọn EAN-13 → kết quả; "Tra cứu sản phẩm" hỏi xác nhận trước khi gửi ra Google | **PASS** |
 | | | Ảnh Wi-Fi → kết quả ẩn mật khẩu | **PASS** |
