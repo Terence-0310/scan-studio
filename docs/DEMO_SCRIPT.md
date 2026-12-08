@@ -56,7 +56,7 @@
 
 ## 6. Đề tài 2 – Simple Barcode Scanner – 45 giây
 
-1. Thẻ **Simple Barcode Scanner** → đọc thẻ **tình trạng engine**:
+1. Thẻ **Simple Barcode Scanner** (app chỉ hiện cảnh báo khi máy thiếu Play Services):
    - Có Play Store → bấm **Quét 1 lần**, quét mã thật.
    - Không có Play Store → giải thích vì sao không nhận diện. Mở bản web (Chrome) và quét bằng webcam. Nút "Dùng máy quét khác" chuyển sang Mobile Scanner (engine khác) để so sánh.
 2. Nói về **quét liên tục (stream)**: mỗi lúc chỉ 1 phiên; kết quả huỷ không được lưu; định dạng ghi `KHÔNG RÕ` vì package không trả về loại mã.

@@ -2,9 +2,9 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/), đánh số phiên bản theo [SemVer](https://semver.org/lang/vi/).
 
-## [Chưa phát hành] – Rà soát cuối (2026-12-08)
+## [2.0.0] – 2026-12-09
 
-Chi tiết và số liệu: [FINAL_AUDIT_REPORT.md](FINAL_AUDIT_REPORT.md).
+Bản phát hành 2.0 gồm phần rà soát cuối (mục này) và phần nâng cấp build 2 (mục kế tiếp). Chi tiết và số liệu: [FINAL_AUDIT_REPORT.md](FINAL_AUDIT_REPORT.md).
 
 ### Sửa lỗi
 - Camera: bấm đúp nút chụp/quay chỉ tạo 1 thao tác (khoá `_shooting` cho cả ảnh và video).
@@ -35,7 +35,7 @@ Chi tiết và số liệu: [FINAL_AUDIT_REPORT.md](FINAL_AUDIT_REPORT.md).
 - Engine Google chỉ yêu cầu JPEG (app tự dựng PDF A4), bỏ yêu cầu PDF thừa.
 - `DocProcessing`: gom 3 đoạn resize trùng lặp vào `_fit`, xoay ảnh trực tiếp trên bộ nhớ (không ghi file tạm).
 
-## [2.0.0] – 2026-12-08 (build 2)
+## Nâng cấp 2.0 – 2026-12-08 (build 2)
 
 ### Thêm mới
 - **SQLite** (`sqflite`) với 3 bảng `scan_records`, `documents`, `document_pages`, có chỉ mục, khoá ngoại và migration theo phiên bản.
