@@ -1,0 +1,107 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: "3.50.1"
+
+jobs:
+  test:
+    name: Analyze & test (app)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: scan_studio
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+
+  web:
+    name: Analyze & build (web demo)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: simple_scanner_web
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter build web --release
+
+  build-apk:
+    name: Build release APK
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # attach the APK to a release when a v* tag is pushed
+    defaults:
+      run:
+        working-directory: scan_studio
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+
+      - name: Build APK
+        run: flutter build apk --release --no-tree-shake-icons
+
+      - name: Rename APK
+        run: cp build/app/outputs/flutter-apk/app-release.apk ScanStudio.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ScanStudio-apk
+          path: scan_studio/ScanStudio.apk
+          if-no-files-found: error
+
+      - name: Attach APK to release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" ScanStudio.apk --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" ScanStudio.apk --title "Scan Studio $GITHUB_REF_NAME" --generate-notes
+          fi

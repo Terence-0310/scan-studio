@@ -1,5 +1,8 @@
 # Scan Studio
 
+[![CI](https://github.com/Terence-0310/scan-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/Terence-0310/scan-studio/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Ứng dụng Flutter gộp 5 đề tài của **Chủ đề 10: Quét mã / Camera** (môn Lập trình thiết bị di động, HUTECH) vào một app duy nhất, có giao diện Sáng/Tối, lịch sử quét và engine quét tài liệu chạy offline.
 
 | # | Đề tài | Package | Chức năng chính |
@@ -101,13 +104,14 @@ Lưu ý:
 
 APK bản release, video demo và slide thuyết trình nằm ở mục **Releases** của repo.
 
+Mỗi lần push lên `main`, GitHub Actions tự chạy `flutter analyze`, `flutter test` và build APK; file APK của từng lần build nằm trong mục *Artifacts* của lần chạy đó. Khi push tag dạng `v*` (ví dụ `v1.1.0`), APK được gắn tự động vào Release cùng tên.
+
 ## Hướng phát triển
 
 - Tạo mã QR (văn bản, Wi‑Fi, danh bạ) và chia sẻ
 - Nhận dạng chữ (OCR) cho tài liệu đã quét
 - Đồng bộ lịch sử lên cloud, xuất/nhập lịch sử
 - Hỗ trợ iOS, đa ngôn ngữ (Việt / Anh)
-- CI tự động chạy `flutter test` và build APK
 
 ## Giấy phép
 
