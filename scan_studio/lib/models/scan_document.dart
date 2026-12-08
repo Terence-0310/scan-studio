@@ -6,7 +6,7 @@ enum DocEngine { googleMlKit, builtIn }
 extension DocEngineX on DocEngine {
   String get label => switch (this) {
     DocEngine.googleMlKit => 'Google ML Kit',
-    DocEngine.builtIn => 'Engine tích hợp',
+    DocEngine.builtIn => 'Tích hợp',
   };
 
   static DocEngine fromName(String? name) => DocEngine.values.firstWhere(

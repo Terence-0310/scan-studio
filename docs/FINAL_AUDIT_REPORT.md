@@ -15,8 +15,8 @@ Mọi số liệu dưới đây đều đo thật trong lần rà soát này. M�
 | Chỉ số | Trước rà soát (commit 8591a40) | Sau rà soát |
 | --- | --- | --- |
 | File Dart trong `lib/` | 44 | 44 |
-| Số dòng `lib/` | 12 262 | 12 153 |
-| Số dòng `lib/` + `test/` + `integration_test/` | 13 692 | 13 596 |
+| Số dòng `lib/` | 12 262 | 12 141 |
+| Số dòng `lib/` + `test/` + `integration_test/` | 13 692 | 13 584 |
 | Dependency (không tính Flutter SDK) | 20 | 19 (bỏ `cupertino_icons`) |
 | Số dòng `pubspec.yaml` | 137 | 70 (bỏ comment mẫu) |
 | `flutter analyze` | No issues | No issues |
@@ -30,9 +30,9 @@ Mọi số liệu dưới đây đều đo thật trong lần rà soát này. M�
 | ML Kit nhận diện ảnh mẫu (release) | — | 159–205 ms/ảnh |
 | `dart format` | 4 file chưa chuẩn | 0 file cần sửa |
 
-Số dòng `lib/` giảm 109 dòng. Phần sửa lỗi (khoá chống bấm đúp, xử lý lỗi, xoá file tạm) thêm code, nhưng phần dọn code chết và bỏ chú thích giao diện (mục B5) bớt nhiều hơn.
+Số dòng `lib/` giảm 121 dòng. Phần sửa lỗi (khoá chống bấm đúp, xử lý lỗi, xoá file tạm) thêm code, nhưng phần dọn code chết và bỏ chú thích giao diện (mục B5) bớt nhiều hơn.
 
-SHA-256 của `ScanStudio.apk` cuối: `f4d714d67748792b2818164c107dadb67681651c67640dfd658b261440f59ef6`.
+SHA-256 của `ScanStudio.apk` cuối: `dc6bb4c504e385ce15607636079e04e1b9dabff44c072c6392c3b791323e2a25`.
 
 ---
 
@@ -90,7 +90,11 @@ SHA-256 của `ScanStudio.apk` cuối: `f4d714d67748792b2818164c107dadb67681651c
   - camera mở được, preview chạy trực tiếp (2 lần chụp cách 2 giây khác nhau, chỉ đo số liệu, không xem hay lưu hình);
   - Mobile Scanner mở được; nút đèn tự vô hiệu vì webcam không có đèn.
   - Quét QR thật bằng webcam: **NOT VERIFIED** (cần người cầm mã QR trước webcam).
-- Ảnh chụp màn hình trong slide và README là giao diện **trước** khi bỏ chú thích.
+- Chụp lại toàn bộ ảnh README (20 ảnh) và 13 ảnh trong slide theo giao diện mới; quay lại video demo `ScanStudio_Demo.mp4`.
+  - Lúc chụp và quay, emulator dùng **camera giả lập** (cảnh 3D) chứ không dùng webcam; đồng hồ đặt 14:30, thanh trạng thái ở chế độ demo.
+  - Quyền camera/micro/ảnh được cấp bằng `pm grant` chỉ để quay video; luồng xin quyền đã được kiểm riêng bằng tay (mục C).
+- Khi chụp ảnh phát hiện thêm: nút "Thêm trang" ở màn quét tài liệu bị cắt chữ ("Thêm t…"). Đã chia đều 2 nút và đổi nhãn nút lưu thành "Lưu tài liệu".
+- Nhãn chế độ quét tài liệu "Engine tích hợp" đổi thành "Tích hợp" (khớp nút chọn); dòng "Engine" trong chi tiết tài liệu đổi thành "Chế độ quét".
 
 ---
 

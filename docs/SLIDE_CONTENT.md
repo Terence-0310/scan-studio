@@ -12,7 +12,7 @@ Số liệu trong slide lấy từ [TEST_REPORT.md](TEST_REPORT.md); code mẫu 
 - Lớp: [Mã lớp]
 - Giảng viên hướng dẫn: [Tên giảng viên]
 
-Ảnh: Màn hình splash của Scan Studio với logo quét mã và dòng chữ Chủ đề 10; Trang chủ Scan Studio 2.0 ở giao diện tối với banner Quét nhanh, thống kê và 5 thẻ đề tài.
+Ảnh: Màn hình splash của Scan Studio với logo quét mã; Trang chủ Scan Studio giao diện tối: banner Quét nhanh, thống kê và 5 thẻ công cụ.
 
 **Lời nói:** Chào thầy cô và các bạn. Em là Nguyễn Đức Anh Tài, MSSV 2280602799. Đề tài của em là Chủ đề 10: Quét mã và Camera. Em gộp cả 5 đề tài vào một ứng dụng Flutter tên Scan Studio. Đây là phiên bản 2.0: dữ liệu chuyển sang SQLite, thêm kho tài liệu PDF, chế độ báo cáo ngay trong app và bộ test lớn hơn. App chạy hoàn toàn offline, không cần đăng nhập hay máy chủ.
 
@@ -78,7 +78,7 @@ await controller.initialize();
 - Một hàm mở màn hình quét có sẵn, trả về chuỗi; “-1” khi huỷ
 - Quét liên tục bằng Stream; mỗi lúc chỉ 1 phiên, huỷ thì không lưu
 - Package không trả loại mã → app ghi “KHÔNG RÕ”, không đoán
-- Thẻ tình trạng engine: phát hiện máy không có Play Store thật
+- Tự phát hiện máy thiếu Play Services / Play Store và cảnh báo rõ
 - simple_barcode_scanner ^0.6.1
 
 ```dart
@@ -94,9 +94,9 @@ final res = await SimpleBarcodeScanner.scanBarcode(
 );
 ```
 
-Ảnh: Màn hình Đề tài 2 trên Android: thẻ tình trạng engine báo máy không có Play Store, nút Quét 1 lần và Quét liên tục; Bản Web của Simple Barcode Scanner quét bằng webcam, kết quả https://www.hutech.edu.vn.
+Ảnh: Màn hình Simple Barcode Scanner trên Android: cảnh báo máy chưa có Play Services, nút Dùng máy quét khác, Quét 1 lần và Liên tục; Bản Web của Simple Barcode Scanner quét bằng webcam, kết quả https://www.hutech.edu.vn.
 
-**Lời nói:** simple_barcode_scanner là cách nhanh nhất: gọi một hàm là có màn hình quét. Trên Android package cần module tải qua Google Play. Emulator Google APIs chỉ có gói LicenseChecker giả tên Play Store, nên bản 2.0 kiểm tra Play Store có mở được thật hay không qua MethodChannel và hiện thẻ tình trạng engine. App không bao giờ tự đổi sang engine khác; nút Mobile Scanner chỉ để so sánh và ghi rõ là engine khác. Để demo đúng package này em dùng bản Web, như ảnh bên phải.
+**Lời nói:** simple_barcode_scanner là cách nhanh nhất: gọi một hàm là có màn hình quét. Trên Android package cần module tải qua Google Play. Emulator Google APIs chỉ có gói LicenseChecker giả tên Play Store, nên bản 2.0 kiểm tra Play Store có mở được thật hay không qua MethodChannel và hiện cảnh báo khi máy thiếu Play Services. App không bao giờ tự đổi sang engine khác; nút Mobile Scanner chỉ để so sánh và ghi rõ là engine khác. Để demo đúng package này em dùng bản Web, như ảnh bên phải.
 
 ## Slide 7 – Mobile Scanner
 
@@ -119,7 +119,7 @@ MobileScanner(
 )
 ```
 
-Ảnh: Màn hình Mobile Scanner: khung quét, chế độ 1 lần và Liên tục, nút Thư viện, Đèn, Đổi camera; Ảnh có 4 mã: bảng cho chọn mã muốn xem.
+Ảnh: Màn hình Quét mã (Mobile Scanner): khung quét, chế độ Một lần / Liên tục, thanh zoom và 3 nút icon Thư viện, Đèn, Đổi camera; Ảnh có 4 mã: bảng cho chọn mã muốn xem.
 
 **Lời nói:** mobile_scanner là widget nhúng thẳng vào giao diện, nên em tự vẽ khung quét và các nút. Khi đang xem kết quả, camera tạm dừng và không tự bật lại lúc app quay về từ nền. Chế độ liên tục có bộ lọc chống trùng 3 giây. Khi chọn ảnh từ thư viện có nhiều mã, app không tự lấy mã đầu tiên mà cho người dùng chọn. Liên kết chỉ mở sau khi xác nhận và chỉ nhận http hoặc https.
 
@@ -141,7 +141,7 @@ final result = await _scanner.processImage(
 sw.stop(); // thời gian xử lý
 ```
 
-Ảnh: Màn hình ML Kit: 9 chip ảnh mẫu và ảnh Nhiều mã với khung đánh số 1, 2 quanh từng mã QR.
+Ảnh: Màn hình ML Kit: ảnh Nhiều mã với 4 khung đánh số và dòng Tìm thấy 4 mã kèm thời gian xử lý.
 
 **Lời nói:** ML Kit Barcode là API xử lý ảnh: đưa vào một ảnh, nhận về danh sách mã kèm toạ độ. Em đo thời gian bằng Stopwatch; với ảnh mẫu 4 mã trên emulator khoảng 200 mili giây. Ảnh mờ và ảnh không có mã cho thấy app báo đúng kết quả thật, không bịa dữ liệu. Ở bản 2.0, mật khẩu Wi‑Fi không còn hiện trong thẻ kết quả và lịch sử; phải bấm biểu tượng mắt mới xem được.
 
@@ -165,7 +165,7 @@ _results[f] = await DocProcessing.warp(
   _prepared!.bytes, _corners, f);
 ```
 
-Ảnh: Căn chỉnh 4 góc: tờ giấy bị nghiêng với 4 chấm ở góc và nút Cắt và nắn thẳng; Chi tiết tài liệu 2 trang với nhãn bộ lọc Làm rõ, nút xem PDF và chia sẻ.
+Ảnh: Căn chỉnh 4 góc: tờ giấy bị nghiêng với 4 chấm ở góc và nút Cắt và nắn thẳng; Chi tiết tài liệu 2 trang với bộ lọc Làm rõ và Xám, nút Xem PDF và Chia sẻ.
 
 **Lời nói:** Đề tài 5 có hai engine. Engine Google cần tải module qua Play Services nên trên máy không có Play Store app tự chọn engine tích hợp làm mặc định và ghi rõ lý do. Engine tích hợp do em viết: dò 4 góc, cho kéo chỉnh, nắn phối cảnh, chọn bộ lọc, rồi ghép các trang thành PDF khổ A4. Ở bản 2.0 tài liệu được lưu lâu dài trong SQLite; có thể đổi tên, sửa trang và dựng lại PDF.
 
@@ -192,7 +192,7 @@ _results[f] = await DocProcessing.warp(
 - Lịch sử: tìm kiếm, lọc ngày / công cụ / yêu thích, chọn nhiều, vuốt xoá có hoàn tác, xuất CSV/JSON
 - Tab Tài liệu: PDF còn sau khi tắt app; đổi tên, sửa trang, xem trước, chia sẻ
 
-Ảnh: Tab Lịch sử với ô tìm kiếm, chip lọc và mã Wi-Fi chỉ hiện tên mạng; Tab Tài liệu.
+Ảnh: Tab Lịch sử với ô tìm kiếm, chip lọc; mã Wi-Fi chỉ hiện tên mạng; Tab Tài liệu với một tài liệu 2 trang.
 
 **Lời nói:** Bản 1.0 lưu lịch sử bằng SharedPreferences dạng JSON. Bản 2.0 chuyển sang SQLite có số phiên bản và migration. Lần đầu mở bản 2.0, lịch sử cũ được chuyển sang một lần; chạy lại không bị nhân đôi, điều này có test riêng. Lịch sử có tìm kiếm, bộ lọc, chọn nhiều và xuất CSV mở đúng tiếng Việt trong Excel. Tài liệu quét được lưu lâu dài ở tab Tài liệu.
 
@@ -226,7 +226,7 @@ _results[f] = await DocProcessing.warp(
 - 03 – Mobile Scanner – Quét nhanh, xác nhận liên kết, Liên tục, ảnh nhiều mã
 - 04 – Document Scanner – 4 góc, bộ lọc, 2 trang, lưu, PDF A4, tab Tài liệu
 - 05 – Camera – Chạm lấy nét, hẹn giờ, Video, phát lại
-- 06 – Simple Barcode Scanner – Thẻ tình trạng engine, bản Web với webcam
+- 06 – Simple Barcode Scanner – Cảnh báo khi thiếu Play Services, bản Web với webcam
 - 07 – Lịch sử – Tìm kiếm, lọc, chọn nhiều, xuất CSV
 - 08 – Chế độ báo cáo – 14 mục mỗi đề tài, so sánh, vấn đáp
 - 09 – Kiểm tra khả năng demo – Đạt / Lưu ý / Lỗi / Chưa KT ngay trên máy

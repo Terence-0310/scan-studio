@@ -243,7 +243,7 @@ class _DocumentDetailScreenState extends State<DocumentDetailScreen> {
                   children: [
                     InfoRow('Số trang', '${d.pageCount}'),
                     InfoRow('Dung lượng', Fmt.fileSize(d.fileSize)),
-                    InfoRow('Engine', d.engine.label),
+                    InfoRow('Chế độ quét', d.engine.label),
                     InfoRow('Tạo lúc', Fmt.dateTime(d.createdAt)),
                     InfoRow('Cập nhật', Fmt.dateTime(d.updatedAt)),
                   ],
@@ -287,11 +287,7 @@ class _DocumentDetailScreenState extends State<DocumentDetailScreen> {
               ),
               const SizedBox(height: 22),
               SectionTitle('Các trang (${d.pages.length})'),
-              Text(
-                'Giữ và kéo biểu tượng ≡ để đổi thứ tự trang.',
-                style: TextStyle(color: p.textMuted, fontSize: 12.5),
-              ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 4),
               ReorderableListView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),

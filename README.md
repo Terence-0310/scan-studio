@@ -47,7 +47,7 @@
   </tr>
   <tr>
     <td align="center"><img src="docs/screenshots/05_camera.png" width="190" alt="Màn hình Camera"><br>1. Camera</td>
-    <td align="center"><img src="docs/screenshots/06_simple_scanner.png" width="190" alt="Simple Barcode Scanner với thẻ tình trạng engine"><br>2. Simple Barcode Scanner</td>
+    <td align="center"><img src="docs/screenshots/06_simple_scanner.png" width="190" alt="Simple Barcode Scanner: chọn loại mã, camera; cảnh báo khi máy thiếu Play Services"><br>2. Simple Barcode Scanner</td>
     <td align="center"><img src="docs/screenshots/21_mobile_multi.png" width="190" alt="Mobile Scanner: ảnh có 4 mã, chọn mã muốn xem"><br>3. Mobile Scanner</td>
     <td align="center"><img src="docs/screenshots/09_mlkit_multi.png" width="190" alt="ML Kit nhận diện nhiều mã, khung đánh số"><br>4. ML Kit Barcode</td>
   </tr>

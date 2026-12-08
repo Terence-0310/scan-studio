@@ -26,6 +26,8 @@ Chi tiết và số liệu: [FINAL_AUDIT_REPORT.md](FINAL_AUDIT_REPORT.md).
 - Mô tả công cụ viết theo lời người dùng; bỏ các ghi chú kỹ thuật ("ngưỡng Otsu", "on-device", "gọi 1 hàm"...).
 - Cảnh báo thiếu Play Store chỉ hiện khi có vấn đề, viết ngắn gọn.
 - Tuỳ chọn giao diện "Hệ thống" đổi thành "Tự động" (không bị rớt dòng).
+- Quét tài liệu: nút "Thêm trang" không còn bị cắt chữ; bỏ dòng hướng dẫn kéo-thả; nhãn "Engine tích hợp" → "Tích hợp".
+- Chụp lại ảnh README/slide và quay lại video demo theo giao diện mới.
 
 ### Dọn dẹp
 - Bỏ dependency `cupertino_icons` không dùng; bỏ comment mẫu trong `pubspec.yaml`.

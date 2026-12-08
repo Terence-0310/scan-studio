@@ -346,11 +346,8 @@ class _DocumentScannerScreenState extends State<DocumentScannerScreen> {
               const SizedBox(width: 12),
             ],
             Expanded(
-              flex: 2,
               child: PrimaryButton(
-                label: _pages.isEmpty
-                    ? 'Quét tài liệu'
-                    : 'Lưu tài liệu (${_pages.length})',
+                label: _pages.isEmpty ? 'Quét tài liệu' : 'Lưu tài liệu',
                 icon: _pages.isEmpty
                     ? Icons.document_scanner_rounded
                     : Icons.save_rounded,
@@ -501,11 +498,6 @@ class _DocumentScannerScreenState extends State<DocumentScannerScreen> {
       Text(
         'Phiên quét · ${_pages.length} trang',
         style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
-      ),
-      const SizedBox(height: 4),
-      Text(
-        'Kéo ≡ để đổi thứ tự. Trang được lưu khi bấm "Lưu tài liệu".',
-        style: TextStyle(color: p.textMuted, fontSize: 12.5),
       ),
       const SizedBox(height: 12),
       ReorderableListView.builder(
