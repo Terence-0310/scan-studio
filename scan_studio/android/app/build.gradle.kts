@@ -15,7 +15,6 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "com.hutech.scan_studio"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
@@ -31,8 +30,8 @@ android {
 
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
+            // Đồ án học tập: ký bằng debug key để cài thử APK release dễ dàng.
+            // Khi phát hành thật cần tạo keystore riêng (xem docs/SETUP.md).
             signingConfig = signingConfigs.getByName("debug")
         }
     }
@@ -46,4 +45,9 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    // Dùng trong MainActivity.kt để kiểm tra Google Play Services.
+    implementation("com.google.android.gms:play-services-base:18.1.0")
 }
