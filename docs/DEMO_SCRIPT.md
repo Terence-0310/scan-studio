@@ -77,7 +77,7 @@
 
 ## 9. Kết thúc
 
-"App có 146 test tự động, 4 integration test chạy trên emulator, CI GitHub Actions. Giới hạn đã biết được ghi trong KNOWN_LIMITATIONS. Em xin cảm ơn."
+"App có 147 test tự động, 4 integration test chạy trên emulator, CI GitHub Actions. Giới hạn đã biết được ghi trong KNOWN_LIMITATIONS. Em xin cảm ơn."
 
 ## Phương án dự phòng
 

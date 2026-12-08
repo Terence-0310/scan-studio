@@ -10,6 +10,7 @@ import 'package:path_provider/path_provider.dart';
 
 import 'package:scan_studio/core/constants/app_info.dart';
 import 'package:scan_studio/core/constants/samples.dart';
+import 'package:scan_studio/core/errors/app_exception.dart';
 import 'package:scan_studio/services/doc_processing.dart';
 import 'package:scan_studio/models/feature.dart';
 import 'package:scan_studio/models/scan_record.dart';
@@ -47,6 +48,8 @@ class _MlKitScannerScreenState extends State<MlKitScannerScreen> {
   @override
   void dispose() {
     _scanner.close();
+    // Ảnh chuẩn hoá là file tạm của màn hình này → xoá khi rời màn hình.
+    _image?.delete().ignore();
     super.dispose();
   }
 
@@ -61,11 +64,16 @@ class _MlKitScannerScreenState extends State<MlKitScannerScreen> {
   }
 
   Future<void> _useSample(String asset) async {
-    final data = await rootBundle.load(asset);
-    final dir = await getTemporaryDirectory();
-    final file = File('${dir.path}/${asset.split('/').last}');
-    await file.writeAsBytes(data.buffer.asUint8List());
-    await _process(file);
+    if (_busy) return;
+    try {
+      final data = await rootBundle.load(asset);
+      final dir = await getTemporaryDirectory();
+      final file = File('${dir.path}/${asset.split('/').last}');
+      await file.writeAsBytes(data.buffer.asUint8List());
+      await _process(file);
+    } catch (e) {
+      if (mounted) showMessage(context, describeError(e));
+    }
   }
 
   /// Quy trình nhận diện:
@@ -87,10 +95,13 @@ class _MlKitScannerScreenState extends State<MlKitScannerScreen> {
         '${dir.path}/mlkit_${DateTime.now().microsecondsSinceEpoch}.jpg',
       );
       if (!mounted) return;
+      final previous = _image;
       setState(() {
         _image = File(path);
         _imageSize = Size(w.toDouble(), h.toDouble());
       });
+      // Ảnh chuẩn hoá trước đó là file tạm do app tạo → xoá cho gọn.
+      if (previous != null && await previous.exists()) await previous.delete();
 
       final sw = Stopwatch()..start();
       final result = await _scanner.processImage(InputImage.fromFilePath(path));
@@ -124,7 +135,7 @@ class _MlKitScannerScreenState extends State<MlKitScannerScreen> {
     } catch (e) {
       if (!mounted) return;
       setState(() => _busy = false);
-      showMessage(context, 'Lỗi xử lý ảnh: $e');
+      showMessage(context, describeError(e));
     }
   }
 

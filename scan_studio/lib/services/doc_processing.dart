@@ -19,8 +19,13 @@ extension DocFilterX on DocFilter {
     DocFilter.blackWhite => 'Đen trắng',
   };
 
+  /// Giá trị filter_type của trang do Google ML Kit xử lý (không qua bộ lọc
+  /// của engine tích hợp).
+  static const mlKit = 'mlkit';
+
   /// Tên hiển thị từ giá trị lưu trong DB (cột filter_type).
   static String labelOf(String name) {
+    if (name == mlKit) return 'Google ML Kit';
     for (final f in DocFilter.values) {
       if (f.name == name) return f.label;
     }
@@ -42,7 +47,11 @@ class PreparedImage {
 /// Mọi tác vụ nặng chạy trong Isolate để không giật giao diện.
 class DocProcessing {
   static Future<PreparedImage> prepare(String path) =>
-      Isolate.run(() => _prepare(path));
+      Isolate.run(() => _prepare(_decode(File(path).readAsBytesSync())));
+
+  /// Xoay ảnh đang căn góc 90° rồi dò lại 4 góc (dùng ở bước căn chỉnh).
+  static Future<PreparedImage> rotatePrepared(PreparedImage p) =>
+      Isolate.run(() => _prepare(img.copyRotate(_decode(p.bytes), angle: 90)));
 
   static Future<Uint8List> warp(
     Uint8List jpg,
@@ -51,11 +60,9 @@ class DocProcessing {
   ) => Isolate.run(() => _warp(jpg, corners, filter));
 
   /// Xoay ảnh 90° theo chiều kim đồng hồ.
-  static Future<Uint8List> rotate(Uint8List jpg) => Isolate.run(() {
-    final src = img.decodeImage(jpg);
-    if (src == null) throw const FormatException('Ảnh không hợp lệ');
-    return img.encodeJpg(img.copyRotate(src, angle: 90), quality: 92);
-  });
+  static Future<Uint8List> rotate(Uint8List jpg) => Isolate.run(
+    () => img.encodeJpg(img.copyRotate(_decode(jpg), angle: 90), quality: 92),
+  );
 
   /// Chuẩn hoá ảnh trước khi đưa cho ML Kit Barcode:
   /// xoay theo EXIF (ảnh chụp dọc trên điện thoại thường lưu nằm ngang +
@@ -67,14 +74,10 @@ class DocProcessing {
     String outPath, {
     int maxSide = 2000,
   }) => Isolate.run(() {
-    final decoded = img.decodeImage(File(path).readAsBytesSync());
-    if (decoded == null) throw const FormatException('Không đọc được ảnh');
-    var src = img.bakeOrientation(decoded);
-    if (math.max(src.width, src.height) > maxSide) {
-      src = src.width >= src.height
-          ? img.copyResize(src, width: maxSide)
-          : img.copyResize(src, height: maxSide);
-    }
+    final src = _fit(
+      img.bakeOrientation(_decode(File(path).readAsBytesSync())),
+      maxSide,
+    );
     File(outPath).writeAsBytesSync(img.encodeJpg(src, quality: 92));
     return (outPath, src.width, src.height);
   });
@@ -90,21 +93,13 @@ class DocProcessing {
     final doc = pw.Document(title: title, author: 'Scan Studio');
     for (final path in pages) {
       var bytes = File(path).readAsBytesSync();
-      final decoded = img.decodeImage(bytes);
-      if (decoded == null) {
-        throw FormatException('Ảnh trang không hợp lệ: $path');
-      }
+      final decoded = _decode(bytes);
       // Chỉ mã hoá lại khi cần (ảnh có cờ xoay EXIF hoặc quá lớn) để
       // không làm giảm chất lượng ảnh không cần thiết.
       final rotated = (decoded.exif.imageIfd.orientation ?? 1) != 1;
       final fixed = rotated ? img.bakeOrientation(decoded) : decoded;
       if (rotated || math.max(fixed.width, fixed.height) > maxSide) {
-        final resized = math.max(fixed.width, fixed.height) > maxSide
-            ? (fixed.width >= fixed.height
-                  ? img.copyResize(fixed, width: maxSide)
-                  : img.copyResize(fixed, height: maxSide))
-            : fixed;
-        bytes = img.encodeJpg(resized, quality: 85);
+        bytes = img.encodeJpg(_fit(fixed, maxSide), quality: 85);
       }
       final image = pw.MemoryImage(bytes);
       doc.addPage(
@@ -122,25 +117,28 @@ class DocProcessing {
 
   // ---------------------------------------------------------------------------
 
-  static PreparedImage _prepare(String path) {
-    final decoded = img.decodeImage(File(path).readAsBytesSync());
-    if (decoded == null) throw const FormatException('Không đọc được ảnh');
-    var src = decoded;
-    src = img.bakeOrientation(src);
-    const maxSide = 2000;
-    if (math.max(src.width, src.height) > maxSide) {
-      src = src.width >= src.height
-          ? img.copyResize(
-              src,
-              width: maxSide,
-              interpolation: img.Interpolation.average,
-            )
-          : img.copyResize(
-              src,
-              height: maxSide,
-              interpolation: img.Interpolation.average,
-            );
-    }
+  static img.Image _decode(Uint8List bytes) =>
+      img.decodeImage(bytes) ??
+      (throw const FormatException('Không đọc được ảnh'));
+
+  /// Thu nhỏ để cạnh dài nhất không vượt quá [maxSide] (giữ tỉ lệ).
+  static img.Image _fit(img.Image src, int maxSide) {
+    if (math.max(src.width, src.height) <= maxSide) return src;
+    return src.width >= src.height
+        ? img.copyResize(
+            src,
+            width: maxSide,
+            interpolation: img.Interpolation.average,
+          )
+        : img.copyResize(
+            src,
+            height: maxSide,
+            interpolation: img.Interpolation.average,
+          );
+  }
+
+  static PreparedImage _prepare(img.Image decoded) {
+    final src = _fit(img.bakeOrientation(decoded), 2000);
     final corners = _detectCorners(src);
     return PreparedImage(
       img.encodeJpg(src, quality: 92),
@@ -237,8 +235,7 @@ class DocProcessing {
   /// chọn thành hình chữ nhật. Kích thước đầu ra lấy theo cạnh dài nhất của
   /// tứ giác để không làm mất chi tiết. Sau đó áp dụng bộ lọc.
   static Uint8List _warp(Uint8List jpg, List<Offset> c, DocFilter filter) {
-    final src = img.decodeImage(jpg);
-    if (src == null) throw const FormatException('Ảnh không hợp lệ');
+    final src = _decode(jpg);
     final pts = c
         .map((o) => Offset(o.dx * (src.width - 1), o.dy * (src.height - 1)))
         .toList();

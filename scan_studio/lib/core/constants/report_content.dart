@@ -504,7 +504,8 @@ sw.stop();''', 'Nhận diện + đo thời gian'),
       CodeRef('lib/screens/document_scanner/document_scanner_screen.dart', '''
 final scanner = DocumentScanner(
   options: DocumentScannerOptions(
-    documentFormats: {DocumentFormat.jpeg, DocumentFormat.pdf},
+    // Chỉ lấy ảnh JPEG: app tự dựng PDF A4 từ ảnh các trang khi lưu.
+    documentFormats: {DocumentFormat.jpeg},
     mode: _mode,
     pageLimit: _pageLimit.round(),
     isGalleryImport: _galleryImport,
@@ -514,7 +515,7 @@ try {
   final result = await scanner.scanDocument();''', 'Engine Google'),
       CodeRef(
         'lib/screens/document_scanner/doc_crop_screen.dart',
-        'final bytes = await DocProcessing.warp(_prepared!.bytes, _corners, f);',
+        '_results[f] = await DocProcessing.warp(_prepared!.bytes, _corners, f);',
         'Engine tích hợp: nắn phối cảnh + lọc',
       ),
     ],

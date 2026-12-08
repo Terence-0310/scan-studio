@@ -61,8 +61,9 @@ class _CaptureGalleryState extends State<CaptureGallery> {
     try {
       final f = File(c.file.path);
       if (await f.exists()) await f.delete();
-    } catch (_) {
-      // file tạm có thể đã bị hệ thống dọn
+    } on FileSystemException {
+      if (mounted) showMessage(context, 'Không xoá được file này');
+      return;
     }
     if (!mounted) return;
     setState(() => _items.remove(c));

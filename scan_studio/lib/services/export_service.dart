@@ -25,8 +25,12 @@ class ExportService {
 
   /// Escape 1 ô CSV theo RFC 4180: bọc trong dấu " nếu có dấu phẩy,
   /// xuống dòng hoặc dấu "; dấu " bên trong được nhân đôi.
+  ///
+  /// Nội dung mã QR do người khác tạo: ô bắt đầu bằng = + - @ sẽ bị Excel
+  /// chạy như công thức (CSV injection) → thêm dấu ' phía trước.
   static String _cell(Object? v) {
-    final s = '${v ?? ''}';
+    var s = '${v ?? ''}';
+    if (s.startsWith(RegExp(r'[=+\-@\t\r]'))) s = "'$s";
     if (s.contains(RegExp(r'[",\r\n]'))) {
       return '"${s.replaceAll('"', '""')}"';
     }

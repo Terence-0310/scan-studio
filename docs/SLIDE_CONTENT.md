@@ -1,6 +1,6 @@
 # Nội dung slide thuyết trình – Scan Studio 2.0
 
-Bộ slide gồm 15 trang, mỗi trang có lời nói gợi ý. Bản trình chiếu: `ScanStudio_ThuyetTrinh.pptx` (có ghi chú người nói) và `ScanStudio_ThuyetTrinh.pdf` ở thư mục gốc (chỉ có trên máy, không đưa lên GitHub).
+Bộ slide gồm 15 trang, mỗi trang có lời nói gợi ý. Bản trình chiếu: `ScanStudio_ThuyetTrinh.pptx` (có ghi chú người nói) và `ScanStudio_ThuyetTrinh.pdf` ở thư mục gốc.
 Số liệu trong slide lấy từ [TEST_REPORT.md](TEST_REPORT.md); code mẫu trích từ mã nguồn (giống Chế độ báo cáo trong app).
 
 > Trang bìa để trống **Lớp** và **Giảng viên hướng dẫn**: điền trước khi báo cáo.
@@ -32,7 +32,7 @@ Số liệu trong slide lấy từ [TEST_REPORT.md](TEST_REPORT.md); code mẫu 
 - 3 – Mobile Scanner – mobile_scanner – Quét realtime, vùng quét, chống trùng, chọn mã khi ảnh có nhiều mã
 - 4 – ML Kit Barcode – google_mlkit_barcode_scanning – Nhiều mã trong 1 ảnh, khung đánh số, đo thời gian, 9 ảnh mẫu offline
 - 5 – Document Scanner – google_mlkit_document_scanner – Engine Google + engine tích hợp: 4 góc, nắn thẳng, bộ lọc, PDF A4 lưu lâu dài
-- Mới ở 2.0: SQLite thay SharedPreferences · tab Tài liệu · Chế độ báo cáo · Kiểm tra khả năng demo · 146 test.
+- Mới ở 2.0: SQLite thay SharedPreferences · tab Tài liệu · Chế độ báo cáo · Kiểm tra khả năng demo · 147 test.
 
 **Lời nói:** Chủ đề 10 có 5 đề tài, mỗi đề tài là một package Flutter; trang chủ có 5 thẻ tương ứng. Bản 2.0 không làm lại từ đầu mà nâng cấp bản 1.0: lịch sử chuyển từ SharedPreferences sang SQLite và được tự chuyển dữ liệu cũ một lần, thêm tab Tài liệu lưu PDF lâu dài, thêm Chế độ báo cáo trong phần Cài đặt và màn hình Kiểm tra khả năng demo.
 
@@ -156,12 +156,12 @@ sw.stop(); // thời gian xử lý
 ```dart
 final scanner = DocumentScanner(
   options: DocumentScannerOptions(
-    documentFormats: {DocumentFormat.jpeg, DocumentFormat.pdf},
+    documentFormats: {DocumentFormat.jpeg},
     mode: _mode,
     pageLimit: _pageLimit.round(),
     isGalleryImport: _galleryImport));
 // Engine tích hợp:
-final bytes = await DocProcessing.warp(
+_results[f] = await DocProcessing.warp(
   _prepared!.bytes, _corners, f);
 ```
 
@@ -213,11 +213,11 @@ final bytes = await DocProcessing.warp(
 - Lỗi đã sửa: nhận nhầm Play Store, Back ở chế độ stream, hỏi micro lặp, lộ mật khẩu Wi‑Fi, tên bộ lọc thô
 - Chưa kiểm tra: quét QR bằng camera thật, engine Google trên máy có Play Store, bản Web trên trình duyệt
 - Emulator Google APIs không có Play Store → đề tài 2 (Android) và engine Google của đề tài 5 không chạy; app báo rõ
-- 146 – test tự động đều đạt: 77 unit/repository + 69 widget
+- 147 – test tự động đều đạt: 78 unit/repository + 69 widget
 - 4 – integration test chạy trên emulator: SQLite, ML Kit, PDF, 4 tab
 - 26 – ca test thủ công; tìm và sửa 5 lỗi (B1–B5)
 
-**Lời nói:** Em có 146 test tự động chạy trên máy tính, gồm test repository dùng SQLite thật qua sqflite_common_ffi, test migration và test giao diện. 4 integration test chạy trên emulator với SQLite và ML Kit thật. Kiểm thử thủ công 26 ca trên bản release giúp em tìm ra 5 lỗi và đã sửa hết. Những gì chưa kiểm tra được em ghi rõ trong TEST_REPORT và KNOWN_LIMITATIONS, không ghi là đạt.
+**Lời nói:** Em có 147 test tự động chạy trên máy tính, gồm test repository dùng SQLite thật qua sqflite_common_ffi, test migration và test giao diện. 4 integration test chạy trên emulator với SQLite và ML Kit thật. Kiểm thử thủ công 26 ca trên bản release giúp em tìm ra 5 lỗi và đã sửa hết. Những gì chưa kiểm tra được em ghi rõ trong TEST_REPORT và KNOWN_LIMITATIONS, không ghi là đạt.
 
 ## Slide 14 – Kịch bản demo khoảng 7 phút
 
@@ -237,7 +237,7 @@ final bytes = await DocProcessing.warp(
 
 - 5 đề tài, 1 ứng dụng offline – Camera, 3 cách quét mã và quét tài liệu; dữ liệu lưu SQLite trên máy
 - Trung thực khi thiếu Play Store – App phát hiện và báo rõ, không tự đổi engine, không bịa kết quả
-- Kiểm thử có số liệu – 146 test tự động, 4 integration test, 26 ca thủ công, 5 lỗi đã sửa
+- Kiểm thử có số liệu – 147 test tự động, 4 integration test, 26 ca thủ công, 5 lỗi đã sửa
 - Mời thầy cô và các bạn đặt câu hỏi
 
 **Lời nói:** Tóm lại, bản 2.0 gộp 5 đề tài vào một app chạy offline, lưu dữ liệu bằng SQLite, an toàn với nội dung mã quét và có bộ test đầy đủ. Hướng phát triển: kiểm tra trên điện thoại thật có Google Play, thêm tạo mã QR và nhận dạng chữ cho tài liệu. Em xin cảm ơn và sẵn sàng trả lời câu hỏi.

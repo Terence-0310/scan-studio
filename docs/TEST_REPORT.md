@@ -13,9 +13,9 @@ Ngày kiểm thử: 08/12/2026.
 
 | Loại | Số test | Kết quả | Lệnh |
 | --- | --- | --- | --- |
-| Unit / repository / migration / xử lý ảnh / parser / nội dung báo cáo | 77 | 77 đạt | `flutter test` |
+| Unit / repository / migration / xử lý ảnh / parser / nội dung báo cáo | 78 | 78 đạt | `flutter test` |
 | Widget: smoke 16 màn hình × Sáng/Tối × 2 cỡ màn hình (64) + 5 kịch bản hành vi | 69 | 69 đạt | `flutter test` |
-| **Tổng test tự động trên máy tính** | **146** | **146 đạt** | |
+| **Tổng test tự động trên máy tính** | **147** | **147 đạt** | |
 | Integration trên emulator (SQLite thật, ML Kit thật, PDF thật, 4 tab) | 4 | 4 đạt | `flutter test integration_test/app_test.dart -d emulator-5554` |
 | Phân tích tĩnh | — | No issues found | `flutter analyze` |
 | Build release APK | — | Thành công, 75.6 MB | `flutter build apk --release` |
@@ -31,7 +31,7 @@ Ngày kiểm thử: 08/12/2026.
 | `test/document_repository_test.dart` | 9 | Tạo tài liệu (chép ảnh, PDF, DB); đường dẫn tương đối; đổi tên; sắp xếp trang; xoá trang / trang cuối; xoá thư mục; dựng lại PDF bị mất; lỗi không để lại rác |
 | `test/doc_processing_test.dart` | 8 | Dò 4 góc tờ giấy sai số < 4%; khung mặc định; nắn phối cảnh đúng kích thước; bộ lọc Đen trắng; xoay; EXIF + thu nhỏ; PDF đúng số trang; ảnh hỏng báo lỗi |
 | `test/history_controller_test.dart` | 6 | Bỏ kết quả rỗng; notifier; yêu thích; xoá; lọc; `AppServices.init` tự migration |
-| `test/logic_test.dart` | 17 | JSON/Map round-trip; `ResultAction` chỉ đề xuất hành động an toàn; `DuplicateFilter`; tên định dạng; CSV RFC 4180; JSON; định dạng ngày/dung lượng; nhãn bộ lọc |
+| `test/logic_test.dart` | 18 | JSON/Map round-trip; `ResultAction` chỉ đề xuất hành động an toàn; `DuplicateFilter`; tên định dạng; CSV RFC 4180 + chống CSV injection; JSON; định dạng ngày/dung lượng; nhãn bộ lọc |
 | `test/report_content_test.dart` | 6 | 5 chủ đề đủ mục; **mọi đoạn code trích dẫn có thật trong file nguồn**; ≥ 30 câu vấn đáp; bảng so sánh đủ cột; ảnh mẫu tồn tại |
 | `test/ui_smoke_test.dart` | 69 | 16 màn hình × 2 theme × 2 cỡ màn hình không lỗi layout (font thật); chuyển 4 tab + đổi theme + danh sách không lộ mật khẩu; Back về Trang chủ; mật khẩu Wi-Fi che/hiện; tab Tài liệu rỗng |
 | `integration_test/app_test.dart` | 4 | SQLite thật còn dữ liệu sau khi đóng/mở; ML Kit thật: ảnh nhiều mã ≥ 2 kết quả, QR Wi-Fi có `BarcodeType.wifi`, ảnh không mã = 0; lưu tài liệu PDF thật; giao diện 4 tab |

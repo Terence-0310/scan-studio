@@ -49,5 +49,5 @@
 | Tài liệu | Phiên tạm, PDF chia sẻ | + Lưu lâu dài, nhiều trang (sắp xếp, xoay, xoá), đặt tên, xem trước PDF, dựng lại PDF |
 | Kết quả | Mở link ngay | Xác nhận link, chặn scheme lạ, che mật khẩu Wi-Fi, SMS/vCard tách trường |
 | Thuyết trình | Bảng ⓘ | **Chế độ báo cáo**: 5 chủ đề × 14 mục, bảng so sánh, 36 câu vấn đáp, ảnh mẫu, kiểm tra khả năng demo |
-| Kiểm thử | 41 test | 146 test tự động + 4 integration test trên thiết bị |
+| Kiểm thử | 41 test | 147 test tự động + 4 integration test trên thiết bị |
 | Script | 3 `.bat` cố định ổ S: | 5 `.bat` tự dò đường dẫn / thiết bị |

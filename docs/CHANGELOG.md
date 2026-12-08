@@ -2,6 +2,28 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/), đánh số phiên bản theo [SemVer](https://semver.org/lang/vi/).
 
+## [Chưa phát hành] – Rà soát cuối (2026-12-08)
+
+Chi tiết và số liệu: [FINAL_AUDIT_REPORT.md](FINAL_AUDIT_REPORT.md).
+
+### Sửa lỗi
+- Camera: bấm đúp nút chụp/quay chỉ tạo 1 thao tác (khoá `_shooting` cho cả ảnh và video).
+- Tài liệu: xoá tài liệu thất bại không còn báo "Đã xoá"; sắp xếp trang lỗi thì tải lại thứ tự từ DB.
+- Quét tài liệu: xoay/lọc/lưu bị lỗi thì báo lỗi thay vì treo vòng quay; chặn bấm liên tục khi đang xử lý.
+- Xoá file tạm: trang bị xoá/xoay, phiên bị huỷ, ảnh chuẩn hoá của ML Kit khi rời màn hình.
+- Mobile Scanner: bảng chọn mã (ảnh nhiều mã) dùng bản xem trước nên không lộ mật khẩu Wi-Fi.
+- Thông báo lỗi dùng `describeError` thống nhất ở Simple/Mobile Scanner/ML Kit.
+
+### Bảo mật
+- Xuất CSV: ô bắt đầu bằng `= + - @` được thêm dấu `'` để Excel không chạy như công thức (CSV injection). Thêm 1 test.
+- Bỏ quyền `INTERNET` khai báo trong manifest của app (một số thư viện vẫn tự gộp quyền này, xem KNOWN_LIMITATIONS).
+
+### Dọn dẹp
+- Bỏ dependency `cupertino_icons` không dùng; bỏ comment mẫu trong `pubspec.yaml`.
+- Bỏ code chết: `documentsRepo`, `isReady`, `pdfExists`, nhánh thử lại lỗi audio không bao giờ chạy.
+- Engine Google chỉ yêu cầu JPEG (app tự dựng PDF A4), bỏ yêu cầu PDF thừa.
+- `DocProcessing`: gom 3 đoạn resize trùng lặp vào `_fit`, xoay ảnh trực tiếp trên bộ nhớ (không ghi file tạm).
+
 ## [2.0.0] – 2026-12-08 (build 2)
 
 ### Thêm mới

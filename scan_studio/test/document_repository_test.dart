@@ -107,7 +107,7 @@ void main() {
   test('PDF bị mất → phát hiện và dựng lại được từ ảnh trang', () async {
     final d = await create3();
     await File(d.filePath).delete();
-    expect(await repo.pdfExists(d), isFalse);
+    expect(File(d.filePath).existsSync(), isFalse);
     final r = await repo.rebuildPdf(d.id!);
     expect(isPdf(r.filePath), isTrue);
   });

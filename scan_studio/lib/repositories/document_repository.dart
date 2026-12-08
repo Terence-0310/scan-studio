@@ -252,7 +252,4 @@ class DocumentRepository {
     );
     return (await getById(id))!;
   }
-
-  /// Kiểm tra file PDF còn tồn tại trên bộ nhớ không.
-  Future<bool> pdfExists(ScanDocument doc) => File(doc.filePath).exists();
 }

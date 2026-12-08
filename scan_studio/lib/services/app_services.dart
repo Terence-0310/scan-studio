@@ -20,7 +20,6 @@ class AppServices {
   AppServices._({
     required this.database,
     required this.scans,
-    required this.documentsRepo,
     required this.history,
     required this.documents,
     required this.migratedRecords,
@@ -36,11 +35,8 @@ class AppServices {
     return i;
   }
 
-  static bool get isReady => _instance != null;
-
   final AppDatabase database;
   final ScanRepository scans;
-  final DocumentRepository documentsRepo;
   final HistoryController history;
   final DocumentsController documents;
 
@@ -67,13 +63,11 @@ class AppServices {
     if (!await root.exists()) await root.create(recursive: true);
 
     final scans = ScanRepository(database);
-    final docsRepo = DocumentRepository(database, root);
     final services = AppServices._(
       database: database,
       scans: scans,
-      documentsRepo: docsRepo,
       history: HistoryController(scans),
-      documents: DocumentsController(docsRepo),
+      documents: DocumentsController(DocumentRepository(database, root)),
       migratedRecords: migrated,
     );
     await Future.wait([services.history.load(), services.documents.load()]);

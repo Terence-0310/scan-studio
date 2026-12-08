@@ -22,6 +22,8 @@ class AppException implements Exception {
 /// Chuyển một lỗi bất kỳ thành câu tiếng Việt dễ hiểu.
 String describeError(Object error) {
   if (error is AppException) return error.message;
+  // Lỗi dữ liệu do chính app ném ra (vd. ảnh hỏng) đã có thông điệp tiếng Việt.
+  if (error is FormatException) return error.message;
   if (error is FileSystemException) {
     return 'Lỗi đọc/ghi file: ${error.osError?.message ?? error.message}';
   }

@@ -68,50 +68,47 @@ class _DocCropScreenState extends State<DocCropScreen> {
     }
   }
 
+  /// Chạy một tác vụ xử lý ảnh với vòng xoay chờ; lỗi thì báo cho người
+  /// dùng và luôn tắt vòng xoay (không bao giờ treo màn hình).
+  Future<void> _run(Future<void> Function() task) async {
+    setState(() => _busy = true);
+    try {
+      await task();
+    } catch (_) {
+      if (mounted) showMessage(context, 'Xử lý ảnh thất bại, hãy thử lại');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   Future<void> _rotate() async {
     final p = _prepared;
     if (p == null || _busy) return;
-    setState(() => _busy = true);
-    final dir = await getTemporaryDirectory();
-    final f = File(
-      '${dir.path}/rot_${DateTime.now().millisecondsSinceEpoch}.jpg',
-    );
-    await f.writeAsBytes(await DocProcessing.rotate(p.bytes));
-    final np = await DocProcessing.prepare(f.path);
-    if (!mounted) return;
-    setState(() {
-      _prepared = np;
-      _corners = List.of(np.corners);
-      _busy = false;
+    await _run(() async {
+      final rotated = await DocProcessing.rotatePrepared(p);
+      if (!mounted) return;
+      _prepared = rotated;
+      _corners = List.of(rotated.corners);
     });
   }
 
   Future<void> _toFilters() async {
-    setState(() {
-      _busy = true;
-      _results.clear();
-    });
-    await _render(_filter);
-    if (!mounted) return;
-    setState(() {
+    _results.clear();
+    await _run(() async {
+      await _render(_filter);
       _step = 1;
-      _busy = false;
     });
   }
 
   Future<void> _render(DocFilter f) async {
     if (_results.containsKey(f)) return;
-    final bytes = await DocProcessing.warp(_prepared!.bytes, _corners, f);
-    _results[f] = bytes;
+    _results[f] = await DocProcessing.warp(_prepared!.bytes, _corners, f);
   }
 
   Future<void> _selectFilter(DocFilter f) async {
-    setState(() {
-      _filter = f;
-      _busy = !_results.containsKey(f);
-    });
-    await _render(f);
-    if (mounted) setState(() => _busy = false);
+    if (_busy) return;
+    setState(() => _filter = f);
+    if (!_results.containsKey(f)) await _run(() => _render(f));
   }
 
   /// Ghi ảnh trang vào thư mục TẠM. Khi người dùng bấm "Lưu tài liệu",
@@ -119,12 +116,14 @@ class _DocCropScreenState extends State<DocCropScreen> {
   Future<void> _save() async {
     final bytes = _results[_filter];
     if (bytes == null) return;
-    final dir = await getTemporaryDirectory();
-    final f = File(
-      '${dir.path}/page_${DateTime.now().millisecondsSinceEpoch}.jpg',
-    );
-    await f.writeAsBytes(bytes);
-    if (mounted) Navigator.of(context).pop(CropResult(f.path, _filter));
+    await _run(() async {
+      final dir = await getTemporaryDirectory();
+      final f = File(
+        '${dir.path}/page_${DateTime.now().millisecondsSinceEpoch}.jpg',
+      );
+      await f.writeAsBytes(bytes);
+      if (mounted) Navigator.of(context).pop(CropResult(f.path, _filter));
+    });
   }
 
   @override

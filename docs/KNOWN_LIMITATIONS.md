@@ -34,7 +34,12 @@ Emulator image *Google APIs* (không Play Store), như AVD `HUTECH_Pixel_API36` 
 - Một số thiết bị/emulator không có đèn flash. Khi đó nút flash bị vô hiệu.
 - Ảnh/video mới chụp nằm trong thư mục tạm của phiên. Muốn giữ lâu dài thì bấm **Lưu vào thư viện**.
 
-## 6. Nền tảng
+## 6. Quyền và file tạm
+
+- Manifest của app không khai báo `INTERNET`, nhưng APK cuối vẫn có quyền này (cùng `ACCESS_NETWORK_STATE`, `WAKE_LOCK`) do thư viện tự gộp vào khi build. App không gửi dữ liệu ra mạng; chỉ mở trình duyệt / Google Search khi người dùng xác nhận.
+- Ảnh/video camera và ảnh mẫu ML Kit nằm trong thư mục cache. Android có thể tự dọn; app không xoá chúng khi thoát để người dùng còn lưu/chia sẻ trong phiên.
+
+## 7. Nền tảng
 
 - Ưu tiên Android; iOS chưa được build và kiểm thử.
 - Bản web chỉ có chủ đề 2 (`simple_scanner_web/`). Các package camera/ML Kit của app chính không chạy trên web.

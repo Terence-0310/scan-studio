@@ -698,7 +698,8 @@ flowchart LR
 ```dart
 final scanner = DocumentScanner(
   options: DocumentScannerOptions(
-    documentFormats: {DocumentFormat.jpeg, DocumentFormat.pdf},
+    // Chỉ lấy ảnh JPEG: app tự dựng PDF A4 từ ảnh các trang khi lưu.
+    documentFormats: {DocumentFormat.jpeg},
     mode: _mode,
     pageLimit: _pageLimit.round(),
     isGalleryImport: _galleryImport,
@@ -711,7 +712,7 @@ try {
 `lib/screens/document_scanner/doc_crop_screen.dart` – Engine tích hợp: nắn phối cảnh + lọc
 
 ```dart
-final bytes = await DocProcessing.warp(_prepared!.bytes, _corners, f);
+_results[f] = await DocProcessing.warp(_prepared!.bytes, _corners, f);
 ```
 
 **10. Ưu điểm.**
@@ -780,7 +781,7 @@ Chi tiết và test thủ công: [TEST_REPORT.md](TEST_REPORT.md).
 - Đủ 5 chủ đề trong một app thống nhất, chạy offline.
 - Dữ liệu bền vững bằng SQLite, có migration an toàn từ bản cũ.
 - Chế độ báo cáo và kiểm tra khả năng demo ngay trong app.
-- 146 test tự động + 4 integration test, CI GitHub Actions.
+- 147 test tự động + 4 integration test, CI GitHub Actions.
 
 **Giới hạn** (chi tiết: [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md))
 - `simple_barcode_scanner` (Android) và ML Kit Document Scanner cần Google Play Services. Trên emulator không có Play Store, app báo rõ và gợi ý engine khác.

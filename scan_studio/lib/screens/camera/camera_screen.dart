@@ -109,16 +109,9 @@ class _CameraScreenState extends State<CameraScreen>
     'CameraAccessRestricted' =>
       'Ứng dụng chưa được cấp quyền Camera.\n'
           'Vào Cài đặt > Ứng dụng > Scan Studio > Quyền để cấp quyền.',
-    'AudioAccessDenied' ||
-    'AudioAccessDeniedWithoutPrompt' ||
-    'AudioAccessRestricted' =>
-      'Chưa cấp quyền Micro nên không ghi âm được.\n'
-          'Đã chuyển sang quay video không tiếng.',
     'cameraNotFound' => 'Không tìm thấy camera.',
     _ => 'Lỗi camera: ${e.description ?? e.code}',
   };
-
-  bool _isAudioError(CameraException e) => e.code.startsWith('AudioAccess');
 
   /// Huỷ controller cũ rồi tạo controller mới cho camera hiện tại.
   /// Được xếp hàng qua [_cameraLock] để không bao giờ chạy chồng nhau.
@@ -199,13 +192,6 @@ class _CameraScreenState extends State<CameraScreen>
     } on CameraException catch (e) {
       await controller.dispose();
       if (_disposed || !mounted) return;
-      if (_isAudioError(e) && _withAudio) {
-        // Không có quyền micro: vẫn cho quay video không tiếng.
-        _withAudio = false;
-        showMessage(context, _describe(e));
-        await _createController();
-        return;
-      }
       setState(() => _error = _describe(e));
     }
   }
@@ -351,18 +337,21 @@ class _CameraScreenState extends State<CameraScreen>
   Future<void> _onShutter() async {
     final c = _controller;
     if (c == null || !c.value.isInitialized) return;
-    if (_videoMode) {
-      _recording ? await _stopRecording() : await _startRecording();
-      return;
-    }
     if (_shooting || c.value.isTakingPicture) return; // chống bấm đúp
     _shooting = true;
-    if (_timerSeconds > 0) {
-      await _runCountdown();
-      if (!mounted || !_shooting) return; // bị huỷ giữa chừng
+    try {
+      if (_videoMode) {
+        _recording ? await _stopRecording() : await _startRecording();
+        return;
+      }
+      if (_timerSeconds > 0) {
+        await _runCountdown();
+        if (!mounted || !_shooting) return; // bị huỷ giữa chừng
+      }
+      await _takePicture();
+    } finally {
+      _shooting = false;
     }
-    await _takePicture();
-    _shooting = false;
   }
 
   /// Đếm ngược bằng Timer.periodic; hoàn thành khi về 0.

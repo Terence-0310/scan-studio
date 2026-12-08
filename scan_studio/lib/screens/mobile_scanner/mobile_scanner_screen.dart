@@ -4,6 +4,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 import 'package:scan_studio/core/constants/app_info.dart';
+import 'package:scan_studio/core/errors/app_exception.dart';
 import 'package:scan_studio/core/theme/app_theme.dart';
 import 'package:scan_studio/models/feature.dart';
 import 'package:scan_studio/models/scan_record.dart';
@@ -180,51 +181,52 @@ class _MobileScannerScreenState extends State<MobileScannerScreen> {
       final chosen = codes.length == 1 ? codes.first : await _choose(codes);
       if (chosen != null && mounted) await _handleSingle(chosen);
     } catch (e) {
-      if (mounted) showMessage(context, 'Lỗi phân tích ảnh: $e');
+      if (mounted) showMessage(context, describeError(e));
     }
   }
 
-  Future<Barcode?> _choose(List<Barcode> codes) =>
-      showModalBottomSheet<Barcode>(
-        context: context,
-        showDragHandle: true,
-        builder: (context) => SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-                child: Text(
-                  'Ảnh có ${codes.length} mã — chọn mã muốn xem',
-                  style: const TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-              ),
-              Flexible(
-                child: ListView(
-                  shrinkWrap: true,
-                  children: [
-                    for (var i = 0; i < codes.length; i++)
-                      ListTile(
-                        leading: CircleAvatar(child: Text('${i + 1}')),
-                        title: Text(
-                          codes[i].rawValue ?? codes[i].displayValue ?? '',
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                        subtitle: Text(mobileFormatName(codes[i].format)),
-                        onTap: () => Navigator.pop(context, codes[i]),
-                      ),
-                  ],
-                ),
-              ),
-            ],
+  Future<Barcode?> _choose(
+    List<Barcode> codes,
+  ) => showModalBottomSheet<Barcode>(
+    context: context,
+    showDragHandle: true,
+    builder: (context) => SafeArea(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+            child: Text(
+              'Ảnh có ${codes.length} mã — chọn mã muốn xem',
+              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+            ),
           ),
-        ),
-      );
+          Flexible(
+            child: ListView(
+              shrinkWrap: true,
+              children: [
+                for (var i = 0; i < codes.length; i++)
+                  ListTile(
+                    leading: CircleAvatar(child: Text('${i + 1}')),
+                    // preview: mã Wi-Fi chỉ hiện tên mạng, không lộ mật khẩu
+                    title: Text(
+                      ContentParser.preview(
+                        codes[i].rawValue ?? codes[i].displayValue ?? '',
+                      ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    subtitle: Text(mobileFormatName(codes[i].format)),
+                    onTap: () => Navigator.pop(context, codes[i]),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {

@@ -58,12 +58,15 @@ class _DocumentDetailScreenState extends State<DocumentDetailScreen> {
   }
 
   /// Chạy một thao tác có thể lâu (dựng lại PDF...) với vòng xoay chờ.
-  Future<void> _run(Future<void> Function() task) async {
+  /// Trả về false nếu thao tác lỗi (lỗi đã được báo cho người dùng).
+  Future<bool> _run(Future<void> Function() task) async {
     setState(() => _busy = true);
     try {
       await task();
+      return true;
     } catch (e) {
       if (mounted) showMessage(context, describeError(e));
+      return false;
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -128,8 +131,8 @@ class _DocumentDetailScreenState extends State<DocumentDetailScreen> {
       destructive: true,
     );
     if (!ok) return;
-    await _run(() => _controller.delete(d.id!));
-    if (mounted) {
+    final deleted = await _run(() => _controller.delete(d.id!));
+    if (deleted && mounted) {
       Navigator.of(context).pop();
       showMessage(context, 'Đã xoá tài liệu');
     }
@@ -143,13 +146,15 @@ class _DocumentDetailScreenState extends State<DocumentDetailScreen> {
     pages.insert(newIndex, moved);
     // Cập nhật giao diện ngay để thao tác kéo thả mượt, rồi lưu.
     setState(() => _doc = d.copyWith(pages: pages));
-    await _run(() async {
+    final saved = await _run(() async {
       final updated = await _controller.reorder(
         d.id!,
         pages.map((e) => e.id!).toList(),
       );
       if (mounted) setState(() => _doc = updated);
     });
+    // Lưu thất bại → hiển thị lại đúng thứ tự đang có trong database.
+    if (!saved && mounted) await _load();
   }
 
   Future<void> _deletePage(DocumentPage page) async {
@@ -190,7 +195,7 @@ class _DocumentDetailScreenState extends State<DocumentDetailScreen> {
     }
   }
 
-  Future<void> _rebuild() => _run(() async {
+  Future<bool> _rebuild() => _run(() async {
     final updated = await _controller.rebuildPdf(_doc!.id!);
     if (!mounted) return;
     setState(() => _doc = updated);

@@ -87,7 +87,7 @@ Yêu cầu: Flutter 3.50+ (Dart 3.14+), JDK 21, Android SDK (minSdk 24, compileS
 cd scan_studio
 flutter pub get
 flutter run                                                   # emulator / điện thoại
-flutter test                                                  # 146 test trên máy tính
+flutter test                                                  # 147 test trên máy tính
 flutter test integration_test/app_test.dart -d emulator-5554  # 4 test trên thiết bị
 flutter build apk --release
 ```
@@ -107,7 +107,7 @@ scan_studio/lib/
   services/      AppServices, DocProcessing (Isolate), Export, Platform (MethodChannel), Diagnostics
   screens/       mỗi tính năng một thư mục: camera/, mlkit/, documents/, presentation/...
   widgets/       component dùng chung
-scan_studio/test/              146 test (unit, repository, migration, widget...)
+scan_studio/test/              147 test (unit, repository, migration, widget...)
 scan_studio/integration_test/  test chạy trên emulator
 simple_scanner_web/            bản web của đề tài 2
 docs/                          tài liệu dự án (bên dưới)
@@ -130,6 +130,7 @@ tools/                         phần dùng chung của các script .bat
 | [AUDIT.md](docs/AUDIT.md) | Audit bản 1.0 trước khi nâng cấp |
 | [KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md) | Giới hạn đã biết |
 | [CHANGELOG.md](docs/CHANGELOG.md) | Nhật ký thay đổi |
+| [FINAL_AUDIT_REPORT.md](docs/FINAL_AUDIT_REPORT.md) | Báo cáo rà soát cuối: số liệu trước/sau, lỗi đã sửa, kết quả demo |
 
 ## CI
 

@@ -133,6 +133,18 @@ void main() {
       expect(csv, contains('"a,""b""\nc"'));
     });
 
+    test('CSV: nội dung dạng công thức bị vô hiệu (chống CSV injection)', () {
+      final csv = ExportService.toCsv([
+        ScanRecord(
+          value: '=HYPERLINK("http://x")',
+          format: 'QR_CODE',
+          source: ScanSource.mobile,
+        ),
+      ]);
+      expect(csv, contains(''''=HYPERLINK'''));
+      expect(csv, isNot(contains(',=HYPERLINK')));
+    });
+
     test('JSON: đúng số bản ghi và đọc lại được', () {
       final json = jsonDecode(ExportService.toJson([r('x'), r('y')])) as Map;
       expect(json['count'], 2);
@@ -147,6 +159,7 @@ void main() {
     expect(DocFilterX.labelOf('enhance'), 'Làm rõ');
     expect(DocFilterX.labelOf('blackWhite'), 'Đen trắng');
     expect(DocFilterX.labelOf('khong-ro'), 'khong-ro');
+    expect(DocFilterX.labelOf(DocFilterX.mlKit), 'Google ML Kit');
   });
 
   group('Fmt', () {

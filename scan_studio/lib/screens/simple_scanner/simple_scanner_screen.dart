@@ -6,6 +6,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:simple_barcode_scanner/simple_barcode_scanner.dart';
 
 import 'package:scan_studio/core/constants/app_info.dart';
+import 'package:scan_studio/core/errors/app_exception.dart';
 import 'package:scan_studio/core/theme/app_theme.dart';
 import 'package:scan_studio/models/feature.dart';
 import 'package:scan_studio/models/scan_record.dart';
@@ -146,7 +147,7 @@ class _SimpleScannerScreenState extends State<SimpleScannerScreen>
         await ResultScreen.open(context, saved, colors: feature.colors);
       }
     } catch (e) {
-      if (mounted) showMessage(context, 'Không mở được trình quét: $e');
+      if (mounted) showMessage(context, describeError(e));
     } finally {
       if (mounted) setState(() => _sessionOpen = false);
     }
@@ -175,7 +176,7 @@ class _SimpleScannerScreenState extends State<SimpleScannerScreen>
         await _save(code);
       },
       onError: (Object e) {
-        if (mounted) showMessage(context, 'Lỗi luồng quét: $e');
+        if (mounted) showMessage(context, describeError(e));
       },
       onDone: _endSession,
       cancelOnError: false,

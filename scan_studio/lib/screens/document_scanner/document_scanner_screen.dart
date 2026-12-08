@@ -59,9 +59,6 @@ class _DocumentScannerScreenState extends State<DocumentScannerScreen> {
 
   final List<_SessionPage> _pages = [];
 
-  /// Số trang trong file PDF mà chính ML Kit trả về ở lần quét gần nhất.
-  int? _mlKitPdfPages;
-
   @override
   void initState() {
     super.initState();
@@ -84,7 +81,8 @@ class _DocumentScannerScreenState extends State<DocumentScannerScreen> {
     setState(() => _busy = true);
     final scanner = DocumentScanner(
       options: DocumentScannerOptions(
-        documentFormats: {DocumentFormat.jpeg, DocumentFormat.pdf},
+        // Chỉ lấy ảnh JPEG: app tự dựng PDF A4 từ ảnh các trang khi lưu.
+        documentFormats: {DocumentFormat.jpeg},
         mode: _mode,
         pageLimit: _pageLimit.round(),
         isGalleryImport: _galleryImport,
@@ -94,12 +92,13 @@ class _DocumentScannerScreenState extends State<DocumentScannerScreen> {
       final result = await scanner.scanDocument();
       final images = result.images ?? const [];
       if (!mounted) return;
-      setState(() {
-        _mlKitPdfPages = result.pdf?.pageCount;
-        _pages.addAll(
-          images.map((e) => _SessionPage(e, 'mlkit', DocEngine.googleMlKit)),
-        );
-      });
+      setState(
+        () => _pages.addAll(
+          images.map(
+            (e) => _SessionPage(e, DocFilterX.mlKit, DocEngine.googleMlKit),
+          ),
+        ),
+      );
       if (images.isNotEmpty) {
         showMessage(context, 'ML Kit trả về ${images.length} trang');
       }
@@ -216,7 +215,24 @@ class _DocumentScannerScreenState extends State<DocumentScannerScreen> {
     },
   );
 
-  void _removePage(int i) => setState(() => _pages.removeAt(i));
+  /// Ảnh trang trong phiên là bản sao TẠM do app tạo (ảnh sau khi cắt hoặc
+  /// ảnh ML Kit trả về), không phải ảnh gốc của người dùng → xoá khi không
+  /// còn dùng để không để lại file rác.
+  Future<void> _deleteTempFiles(Iterable<String> paths) async {
+    for (final path in paths) {
+      try {
+        await File(path).delete();
+      } on FileSystemException {
+        // file đã bị hệ thống dọn
+      }
+    }
+  }
+
+  void _removePage(int i) {
+    final removed = _pages[i];
+    setState(() => _pages.removeAt(i));
+    _deleteTempFiles([removed.path]);
+  }
 
   void _reorder(int oldIndex, int newIndex) {
     setState(() {
@@ -226,6 +242,7 @@ class _DocumentScannerScreenState extends State<DocumentScannerScreen> {
   }
 
   Future<void> _rotatePage(int i) async {
+    if (_busy) return;
     final page = _pages[i];
     setState(() => _busy = true);
     try {
@@ -242,6 +259,7 @@ class _DocumentScannerScreenState extends State<DocumentScannerScreen> {
           () => _pages[i] = _SessionPage(f.path, page.filter, page.engine),
         );
       }
+      await _deleteTempFiles([page.path]);
     } catch (e) {
       if (mounted) showMessage(context, describeError(e));
     } finally {
@@ -278,11 +296,10 @@ class _DocumentScannerScreenState extends State<DocumentScannerScreen> {
           type: ContentType.text,
         ),
       );
+      // Repository đã chép ảnh sang thư mục riêng của tài liệu.
+      await _deleteTempFiles(_pages.map((e) => e.path).toList());
       if (!mounted) return;
-      setState(() {
-        _pages.clear();
-        _mlKitPdfPages = null;
-      });
+      setState(_pages.clear);
       showMessage(context, 'Đã lưu "${doc.title}" vào tab Tài liệu');
       Navigator.of(context)
           .push(fadeRoute(DocumentDetailScreen(documentId: doc.id!)));
@@ -309,6 +326,7 @@ class _DocumentScannerScreenState extends State<DocumentScannerScreen> {
       onPopInvokedWithResult: (didPop, _) async {
         if (didPop) return;
         if (await _confirmDiscard() && context.mounted) {
+          _deleteTempFiles(_pages.map((e) => e.path).toList());
           setState(_pages.clear);
           Navigator.of(context).pop();
         }
@@ -317,14 +335,16 @@ class _DocumentScannerScreenState extends State<DocumentScannerScreen> {
         feature: feature,
         bottom: Row(
           children: [
-            Expanded(
-              child: SecondaryButton(
-                label: _pages.isEmpty ? 'Quét' : 'Thêm trang',
-                icon: Icons.add_a_photo_rounded,
-                onPressed: _busy ? null : _addPage,
+            if (_pages.isNotEmpty) ...[
+              Expanded(
+                child: SecondaryButton(
+                  label: 'Thêm trang',
+                  icon: Icons.add_a_photo_rounded,
+                  onPressed: _busy ? null : _addPage,
+                ),
               ),
-            ),
-            const SizedBox(width: 12),
+              const SizedBox(width: 12),
+            ],
             Expanded(
               flex: 2,
               child: PrimaryButton(
@@ -483,17 +503,9 @@ class _DocumentScannerScreenState extends State<DocumentScannerScreen> {
   List<Widget> _sessionList() {
     final p = context.p;
     return [
-      Row(
-        children: [
-          Expanded(
-            child: Text(
-              'Phiên quét · ${_pages.length} trang',
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
-            ),
-          ),
-          if (_mlKitPdfPages != null)
-            Tag('ML Kit PDF · $_mlKitPdfPages trang', color: AppColors.danger),
-        ],
+      Text(
+        'Phiên quét · ${_pages.length} trang',
+        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
       ),
       const SizedBox(height: 4),
       Text(
