@@ -12,6 +12,48 @@
 
 Tính năng chung: lịch sử quét (nhóm theo ngày, lọc theo nguồn, chống lưu trùng), màn hình kết quả tự nhận biết liên kết / Wi‑Fi / danh bạ / sản phẩm, 3 tab Trang chủ – Lịch sử – Cài đặt, giao diện Sáng / Tối / Tự động.
 
+## Ảnh chụp màn hình
+
+### Giao diện
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/01_splash.png" width="200" alt="Màn hình splash"><br>Splash</td>
+    <td align="center"><img src="docs/screenshots/02_onboarding.png" width="200" alt="Màn hình giới thiệu"><br>Giới thiệu</td>
+    <td align="center"><img src="docs/screenshots/03_home_light.png" width="200" alt="Trang chủ giao diện sáng"><br>Trang chủ – Sáng</td>
+    <td align="center"><img src="docs/screenshots/04_home_dark.png" width="200" alt="Trang chủ giao diện tối"><br>Trang chủ – Tối</td>
+  </tr>
+</table>
+
+### 5 đề tài
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/05_camera.png" width="200" alt="Màn hình Camera"><br>1. Camera</td>
+    <td align="center"><img src="docs/screenshots/06_simple_scanner.png" width="200" alt="Simple Barcode Scanner trên Android"><br>2. Simple Barcode Scanner</td>
+    <td align="center"><img src="docs/screenshots/07_simple_scanner_web.png" width="200" alt="Simple Barcode Scanner bản Web"><br>2. Bản Web (webcam)</td>
+    <td align="center"><img src="docs/screenshots/08_mobile_scanner.png" width="200" alt="Màn hình Mobile Scanner"><br>3. Mobile Scanner</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/09_mlkit_multi.png" width="200" alt="ML Kit nhận diện 4 mã trong một ảnh"><br>4. ML Kit – nhiều mã</td>
+    <td align="center"><img src="docs/screenshots/10_doc_crop.png" width="200" alt="Căn chỉnh 4 góc tài liệu"><br>5. Căn 4 góc</td>
+    <td align="center"><img src="docs/screenshots/11_doc_result.png" width="200" alt="Kết quả quét tài liệu và xuất PDF"><br>5. Kết quả PDF</td>
+    <td></td>
+  </tr>
+</table>
+
+### Tính năng chung
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/12_history.png" width="200" alt="Lịch sử quét"><br>Lịch sử</td>
+    <td align="center"><img src="docs/screenshots/13_result_vcard.png" width="200" alt="Kết quả quét mã danh bạ vCard"><br>Kết quả – danh bạ</td>
+    <td align="center"><img src="docs/screenshots/14_settings.png" width="200" alt="Màn hình cài đặt"><br>Cài đặt</td>
+  </tr>
+</table>
+
+Video demo đầy đủ (4 phút 29 giây) nằm trong mục [Releases](https://github.com/Terence-0310/scan-studio/releases/tag/v1.0.0).
+
 ## Cấu trúc repo
 
 ```text
@@ -27,6 +69,7 @@ scan_studio/          App Flutter chính (Android)
   assets/                     Font Be Vietnam Pro, icon, ảnh mẫu để demo
 simple_scanner_web/   Bản Web của đề tài 2 (quét bằng webcam, không cần Google Play Services)
 HUONG_DAN_DEMO.md     Hướng dẫn chạy và kịch bản demo
+docs/screenshots/     Ảnh chụp màn hình dùng trong README
 *.bat                 Script chạy nhanh trên Windows (emulator, web, cài APK)
 ```
 
