@@ -3,7 +3,7 @@
 Ứng dụng Flutter gộp 5 đề tài của **Chủ đề 10: Quét mã / Camera** (môn Lập trình thiết bị di động, HUTECH) vào một app duy nhất, có giao diện Sáng/Tối, lịch sử quét và engine quét tài liệu chạy offline.
 
 | # | Đề tài | Package | Chức năng chính |
-|---|--------|---------|-----------------|
+| --- | --- | --- | --- |
 | 1 | Camera | `camera` | Chụp ảnh, quay video, flash, zoom, đổi camera |
 | 2 | Simple Barcode Scanner | `simple_barcode_scanner` | Gọi 1 hàm là có màn hình quét hoàn chỉnh |
 | 3 | Mobile Scanner | `mobile_scanner` | Quét realtime, vùng quét, đèn, zoom, quét ảnh thư viện |
@@ -14,7 +14,7 @@ Tính năng chung: lịch sử quét (nhóm theo ngày, lọc theo nguồn, ch�
 
 ## Cấu trúc repo
 
-```
+```text
 scan_studio/          App Flutter chính (Android)
   lib/
     main.dart                 Khởi tạo app, theme, lịch sử
@@ -50,6 +50,7 @@ flutter run -d chrome
 ```
 
 Lưu ý:
+
 - Nếu đường dẫn thư mục có dấu tiếng Việt, Gradle có thể lỗi: map thư mục sang ổ ảo (`subst S: "<đường dẫn>"`) rồi build từ đó (các file `.bat` đã làm sẵn).
 - `simple_barcode_scanner` (Android) và `google_mlkit_document_scanner` cần module tải qua Google Play Services; trên emulator image "Google APIs" (không có Play Store) hai package này không hoạt động đầy đủ. App có engine quét tài liệu tích hợp và bản Web để thay thế. Xem chi tiết trong [HUONG_DAN_DEMO.md](HUONG_DAN_DEMO.md).
 
@@ -64,6 +65,10 @@ APK bản release, video demo và slide thuyết trình nằm ở mục **Releas
 - Đồng bộ lịch sử lên cloud, xuất/nhập lịch sử
 - Hỗ trợ iOS, đa ngôn ngữ (Việt / Anh)
 - CI tự động chạy `flutter test` và build APK
+
+## Giấy phép
+
+Mã nguồn phát hành theo giấy phép [MIT](LICENSE). Các thành phần bên thứ ba giữ giấy phép gốc của chúng (xem mục Ghi nhận).
 
 ## Ghi nhận
 
