@@ -8,7 +8,7 @@ import 'package:image/image.dart' as img;
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
-/// Bộ lọc cho trang tài liệu.
+/// Bộ lọc cho trang tài liệu (tên enum được lưu vào cột filter_type).
 enum DocFilter { original, enhance, gray, blackWhite }
 
 extension DocFilterX on DocFilter {
@@ -18,6 +18,14 @@ extension DocFilterX on DocFilter {
     DocFilter.gray => 'Xám',
     DocFilter.blackWhite => 'Đen trắng',
   };
+
+  /// Tên hiển thị từ giá trị lưu trong DB (cột filter_type).
+  static String labelOf(String name) {
+    for (final f in DocFilter.values) {
+      if (f.name == name) return f.label;
+    }
+    return name;
+  }
 }
 
 /// Ảnh đã chuẩn hoá (xoay theo EXIF, thu nhỏ) + 4 góc tự phát hiện
@@ -42,33 +50,82 @@ class DocProcessing {
     DocFilter filter,
   ) => Isolate.run(() => _warp(jpg, corners, filter));
 
+  /// Xoay ảnh 90° theo chiều kim đồng hồ.
   static Future<Uint8List> rotate(Uint8List jpg) => Isolate.run(() {
-    final src = img.decodeImage(jpg)!;
+    final src = img.decodeImage(jpg);
+    if (src == null) throw const FormatException('Ảnh không hợp lệ');
     return img.encodeJpg(img.copyRotate(src, angle: 90), quality: 92);
   });
 
-  static Future<String> buildPdf(List<String> pages, String outPath) =>
-      Isolate.run(() async {
-        final doc = pw.Document(title: 'Scan Studio', author: 'Scan Studio');
-        for (final p in pages) {
-          final image = pw.MemoryImage(File(p).readAsBytesSync());
-          doc.addPage(
-            pw.Page(
-              pageFormat: PdfPageFormat.a4,
-              margin: const pw.EdgeInsets.all(16),
-              build: (_) =>
-                  pw.Center(child: pw.Image(image, fit: pw.BoxFit.contain)),
-            ),
-          );
-        }
-        await File(outPath).writeAsBytes(await doc.save());
-        return outPath;
-      });
+  /// Chuẩn hoá ảnh trước khi đưa cho ML Kit Barcode:
+  /// xoay theo EXIF (ảnh chụp dọc trên điện thoại thường lưu nằm ngang +
+  /// cờ EXIF) và thu nhỏ cạnh dài về [maxSide]. Nhờ vậy toạ độ khung bao
+  /// ML Kit trả về khớp đúng với ảnh hiển thị trên màn hình.
+  /// Trả về (đường dẫn ảnh mới, rộng, cao).
+  static Future<(String, int, int)> normalize(
+    String path,
+    String outPath, {
+    int maxSide = 2000,
+  }) => Isolate.run(() {
+    final decoded = img.decodeImage(File(path).readAsBytesSync());
+    if (decoded == null) throw const FormatException('Không đọc được ảnh');
+    var src = img.bakeOrientation(decoded);
+    if (math.max(src.width, src.height) > maxSide) {
+      src = src.width >= src.height
+          ? img.copyResize(src, width: maxSide)
+          : img.copyResize(src, height: maxSide);
+    }
+    File(outPath).writeAsBytesSync(img.encodeJpg(src, quality: 92));
+    return (outPath, src.width, src.height);
+  });
+
+  /// Dựng file PDF khổ A4, mỗi ảnh một trang (giữ tỉ lệ, căn giữa).
+  /// Ảnh quá lớn (> [maxSide] px) được thu nhỏ để PDF không quá nặng.
+  static Future<String> buildPdf(
+    List<String> pages,
+    String outPath, {
+    String title = 'Scan Studio',
+    int maxSide = 2000,
+  }) => Isolate.run(() async {
+    final doc = pw.Document(title: title, author: 'Scan Studio');
+    for (final path in pages) {
+      var bytes = File(path).readAsBytesSync();
+      final decoded = img.decodeImage(bytes);
+      if (decoded == null) {
+        throw FormatException('Ảnh trang không hợp lệ: $path');
+      }
+      // Chỉ mã hoá lại khi cần (ảnh có cờ xoay EXIF hoặc quá lớn) để
+      // không làm giảm chất lượng ảnh không cần thiết.
+      final rotated = (decoded.exif.imageIfd.orientation ?? 1) != 1;
+      final fixed = rotated ? img.bakeOrientation(decoded) : decoded;
+      if (rotated || math.max(fixed.width, fixed.height) > maxSide) {
+        final resized = math.max(fixed.width, fixed.height) > maxSide
+            ? (fixed.width >= fixed.height
+                  ? img.copyResize(fixed, width: maxSide)
+                  : img.copyResize(fixed, height: maxSide))
+            : fixed;
+        bytes = img.encodeJpg(resized, quality: 85);
+      }
+      final image = pw.MemoryImage(bytes);
+      doc.addPage(
+        pw.Page(
+          pageFormat: PdfPageFormat.a4,
+          margin: const pw.EdgeInsets.all(16),
+          build: (_) =>
+              pw.Center(child: pw.Image(image, fit: pw.BoxFit.contain)),
+        ),
+      );
+    }
+    await File(outPath).writeAsBytes(await doc.save());
+    return outPath;
+  });
 
   // ---------------------------------------------------------------------------
 
   static PreparedImage _prepare(String path) {
-    var src = img.decodeImage(File(path).readAsBytesSync())!;
+    final decoded = img.decodeImage(File(path).readAsBytesSync());
+    if (decoded == null) throw const FormatException('Không đọc được ảnh');
+    var src = decoded;
     src = img.bakeOrientation(src);
     const maxSide = 2000;
     if (math.max(src.width, src.height) > maxSide) {
@@ -176,8 +233,12 @@ class DocProcessing {
     return [n(tl), n(tr!), n(br!), n(bl!)];
   }
 
+  /// Nắn phối cảnh (perspective transform): ánh xạ tứ giác 4 góc người dùng
+  /// chọn thành hình chữ nhật. Kích thước đầu ra lấy theo cạnh dài nhất của
+  /// tứ giác để không làm mất chi tiết. Sau đó áp dụng bộ lọc.
   static Uint8List _warp(Uint8List jpg, List<Offset> c, DocFilter filter) {
-    final src = img.decodeImage(jpg)!;
+    final src = img.decodeImage(jpg);
+    if (src == null) throw const FormatException('Ảnh không hợp lệ');
     final pts = c
         .map((o) => Offset(o.dx * (src.width - 1), o.dy * (src.height - 1)))
         .toList();

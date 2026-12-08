@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../models/feature.dart';
-import '../theme/app_theme.dart';
+import 'package:scan_studio/core/constants/report_content.dart';
+import 'package:scan_studio/models/feature.dart';
+import 'package:scan_studio/screens/presentation/presentation_screen.dart';
+import 'package:scan_studio/core/theme/app_theme.dart';
 
 // =============================================================================
 // Nền tảng
@@ -608,6 +610,7 @@ class FeatureInfoButton extends StatelessWidget {
 }
 
 void showFeatureInfo(BuildContext context, Feature feature) {
+  final report = reports[feature.index - 1];
   showModalBottomSheet(
     context: context,
     isScrollControlled: true,
@@ -690,9 +693,9 @@ void showFeatureInfo(BuildContext context, Feature feature) {
                 ),
               ),
             const SizedBox(height: 14),
-            const Text(
-              'Code mẫu',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+            Text(
+              'Code mẫu · ${report.code.first.file.split('/').last}',
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 12),
             Container(
@@ -706,7 +709,7 @@ void showFeatureInfo(BuildContext context, Feature feature) {
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Text(
-                  feature.codeSample,
+                  report.code.first.code.trim(),
                   style: const TextStyle(
                     fontFamily: 'monospace',
                     fontSize: 12.5,
@@ -717,6 +720,17 @@ void showFeatureInfo(BuildContext context, Feature feature) {
               ),
             ),
             const SizedBox(height: 18),
+            PrimaryButton(
+              label: 'Xem báo cáo đầy đủ',
+              icon: Icons.co_present_rounded,
+              colors: feature.colors,
+              onPressed: () {
+                Navigator.of(context)
+                  ..pop()
+                  ..push(fadeRoute(TopicReportScreen(report: report)));
+              },
+            ),
+            const SizedBox(height: 10),
             SecondaryButton(
               label: 'Mở trang pub.dev',
               icon: Icons.open_in_new_rounded,
@@ -776,3 +790,248 @@ Route<T> fadeRoute<T>(Widget page) => PageRouteBuilder<T>(
     );
   },
 );
+
+// =============================================================================
+// Thành phần dùng chung bổ sung (v2)
+// =============================================================================
+
+/// Tiêu đề nhóm trong trang Cài đặt / Báo cáo.
+class SettingsGroup extends StatelessWidget {
+  const SettingsGroup(this.title, {super.key});
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 18, 4, 10),
+      child: Text(
+        title.toUpperCase(),
+        style: TextStyle(
+          color: context.p.textMuted,
+          fontSize: 12,
+          fontWeight: FontWeight.w700,
+          letterSpacing: .8,
+        ),
+      ),
+    );
+  }
+}
+
+/// Đường kẻ mảnh thụt lề giữa các ListTile trong một card.
+class InsetDivider extends StatelessWidget {
+  const InsetDivider({super.key});
+
+  @override
+  Widget build(BuildContext context) =>
+      Divider(indent: 16, endIndent: 16, height: 1, color: context.p.border);
+}
+
+/// Một dòng "nhãn — giá trị".
+class InfoRow extends StatelessWidget {
+  const InfoRow(this.label, this.value, {super.key, this.labelWidth = 96});
+  final String label;
+  final String value;
+  final double labelWidth;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: labelWidth,
+            child: Text(
+              label,
+              style: TextStyle(color: context.p.textSoft, fontSize: 13.5),
+            ),
+          ),
+          Expanded(
+            child: Text(
+              value,
+              style: const TextStyle(
+                fontWeight: FontWeight.w600,
+                fontSize: 13.5,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Trạng thái đang tải (vòng xoay + chú thích).
+class LoadingState extends StatelessWidget {
+  const LoadingState({super.key, this.message = 'Đang tải...'});
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const CircularProgressIndicator(),
+            const SizedBox(height: 14),
+            Text(message, style: TextStyle(color: context.p.textSoft)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Trạng thái lỗi có nút "Thử lại".
+class ErrorState extends StatelessWidget {
+  const ErrorState({
+    super.key,
+    required this.message,
+    this.onRetry,
+    this.icon = Icons.error_outline_rounded,
+  });
+
+  final String message;
+  final VoidCallback? onRetry;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 64, color: AppColors.danger),
+            const SizedBox(height: 14),
+            Text(
+              message,
+              textAlign: TextAlign.center,
+              style: const TextStyle(height: 1.45),
+            ),
+            if (onRetry != null) ...[
+              const SizedBox(height: 16),
+              SecondaryButton(
+                label: 'Thử lại',
+                icon: Icons.refresh_rounded,
+                onPressed: onRetry,
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Hộp thoại xác nhận thống nhất toàn app. Trả về true nếu người dùng đồng ý.
+Future<bool> confirmAction(
+  BuildContext context, {
+  required String title,
+  required String message,
+  String confirmLabel = 'Đồng ý',
+  IconData icon = Icons.help_outline_rounded,
+  bool destructive = false,
+}) async {
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      icon: Icon(
+        icon,
+        size: 32,
+        color: destructive ? AppColors.danger : AppColors.primary,
+      ),
+      title: Text(title, textAlign: TextAlign.center),
+      content: Text(message, textAlign: TextAlign.center),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context, false),
+          child: const Text('Huỷ'),
+        ),
+        FilledButton(
+          style: FilledButton.styleFrom(
+            backgroundColor: destructive ? AppColors.danger : AppColors.primary,
+          ),
+          onPressed: () => Navigator.pop(context, true),
+          child: Text(confirmLabel),
+        ),
+      ],
+    ),
+  );
+  return ok ?? false;
+}
+
+/// Hộp thoại nhập một dòng chữ (đặt tên tài liệu...). Trả về null nếu huỷ.
+Future<String?> promptText(
+  BuildContext context, {
+  required String title,
+  String initial = '',
+  String hint = '',
+  String confirmLabel = 'Lưu',
+}) => showDialog<String>(
+  context: context,
+  builder: (_) => _PromptDialog(
+    title: title,
+    initial: initial,
+    hint: hint,
+    confirmLabel: confirmLabel,
+  ),
+);
+
+/// Dialog có ô nhập; là StatefulWidget để TextEditingController được
+/// giải phóng đúng lúc (trong dispose) sau khi dialog đóng hẳn.
+class _PromptDialog extends StatefulWidget {
+  const _PromptDialog({
+    required this.title,
+    required this.initial,
+    required this.hint,
+    required this.confirmLabel,
+  });
+
+  final String title;
+  final String initial;
+  final String hint;
+  final String confirmLabel;
+
+  @override
+  State<_PromptDialog> createState() => _PromptDialogState();
+}
+
+class _PromptDialogState extends State<_PromptDialog> {
+  late final _controller = TextEditingController(text: widget.initial);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Text(widget.title),
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        maxLength: 80,
+        textCapitalization: TextCapitalization.sentences,
+        decoration: InputDecoration(hintText: widget.hint),
+        onSubmitted: (v) => Navigator.pop(context, v),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Huỷ'),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(context, _controller.text),
+          child: Text(widget.confirmLabel),
+        ),
+      ],
+    );
+  }
+}

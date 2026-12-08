@@ -1,0 +1,81 @@
+# Nhật ký thay đổi
+
+Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/), đánh số phiên bản theo [SemVer](https://semver.org/lang/vi/).
+
+## [2.0.0] – 2026-12-08 (build 2)
+
+### Thêm mới
+- **SQLite** (`sqflite`) với 3 bảng `scan_records`, `documents`, `document_pages`, có chỉ mục, khoá ngoại và migration theo phiên bản.
+- Tự chuyển lịch sử bản 1.0 từ SharedPreferences sang SQLite:
+  - Idempotent: chạy lại nhiều lần không sinh bản trùng.
+  - Dữ liệu cũ chỉ bị xoá sau khi đã xác minh chuyển đủ.
+- Tab **Tài liệu**:
+  - Danh sách tài liệu đã lưu; xem chi tiết, đổi tên, xem trước PDF, chia sẻ, xoá.
+  - Sắp xếp và xoá trang; dựng lại PDF khi file bị mất.
+- Lịch sử:
+  - Tìm kiếm, lọc theo khoảng ngày, theo công cụ và mục yêu thích.
+  - Chọn nhiều để xoá; vuốt để xoá có hoàn tác.
+  - Xuất danh sách đang lọc ra CSV/JSON.
+- Camera:
+  - Hẹn giờ chụp 3/10 giây, chạm để lấy nét / đo sáng, đồng hồ quay video.
+  - Bật/tắt micro khi quay.
+  - Phát lại video, xoá ảnh/video trong thư viện phiên.
+- Mobile Scanner:
+  - Chế độ quét liên tục có chống trùng 3 giây.
+  - Cho chọn mã khi ảnh thư viện chứa nhiều mã; tạm dừng camera ở trang kết quả.
+- Simple Barcode Scanner: kiểm tra Google Play Services qua MethodChannel và hiện trạng thái engine.
+- ML Kit: ảnh mẫu `no_code`, `qr_blurry`, `qr_phone`, `qr_sms`; xoay ảnh theo EXIF trước khi nhận diện.
+- Document Scanner:
+  - Phiên nhiều trang (sắp xếp, xoay, xoá), đặt tên khi lưu.
+  - Khi không có Play Store, tự chọn engine tích hợp.
+- Màn hình kết quả: tách trường SMS, vCard/MECARD; nút yêu thích và xoá.
+- **Chế độ báo cáo** (Cài đặt):
+  - 5 chủ đề × 14 mục; code mẫu trích nguyên văn từ nguồn và được test kiểm tra.
+  - Bảng so sánh, 36 câu hỏi vấn đáp, ảnh mẫu offline.
+  - **Kiểm tra khả năng demo**.
+- Script `CHECK_ENVIRONMENT.bat`, `BUILD_RELEASE.bat`; logic dùng chung trong `tools/`.
+- Tài liệu `docs/`: AUDIT, ARCHITECTURE, DATABASE, SETUP, TEST_REPORT, DEMO_SCRIPT, FEATURE_COMPARISON, BAO_CAO_GIUA_KY, SLIDE_CONTENT, CAU_HOI_VAN_DAP, KNOWN_LIMITATIONS.
+- Test:
+  - 146 test chạy trên máy tính (repository, migration, tài liệu, xử lý ảnh, parser, chống trùng, nội dung báo cáo, giao diện Sáng/Tối × 2 cỡ màn hình).
+  - Integration test chạy trên emulator.
+
+### Thay đổi
+- Tổ chức lại `lib/` theo lớp: `core/`, `models/`, `repositories/`, `controllers/`, `services/`, `screens/<tính năng>/`, `widgets/`.
+- Bảng màu Material 3 mới: Primary `#2563EB`, Secondary `#0D9488`; nền tối `#0F172A`, bề mặt tối `#1E293B`.
+- Điều hướng 3 tab → 4 tab. Cài đặt được tách thành màn hình riêng.
+- 3 script `.bat` cũ được viết lại:
+  - Tự dò thư mục và tự chọn ổ ảo còn trống.
+  - Liệt kê thiết bị/AVD để chọn; thông báo tiếng Việt.
+- CI: `actions/upload-artifact@v6`.
+
+### Sửa lỗi
+- Camera:
+  - Không còn hỏi quyền micro khi chỉ chụp ảnh.
+  - Đổi camera hoặc chuyển nền liên tục không còn tạo hai controller.
+- Simple Barcode Scanner:
+  - Không còn đoán loại mã.
+  - Không lưu kết quả huỷ (`-1`) hoặc rỗng.
+  - Không mở hai phiên quét cùng lúc.
+  - Stream được đóng khi người dùng bấm Back.
+- ML Kit: khung bao không còn lệch với ảnh chụp dọc có cờ EXIF.
+- Bảo mật kết quả:
+  - Liên kết phải xác nhận và chỉ nhận `http/https`.
+  - Mật khẩu Wi-Fi được che.
+  - Văn bản thường không còn bị gửi lên Google Search.
+
+- Lỗi phát hiện khi kiểm thử thủ công trên emulator (chi tiết: TEST_REPORT.md mục 4):
+  - Emulator Google APIs bị nhận nhầm là có Play Store.
+  - Quét liên tục + Back hệ thống phải bấm 2 lần.
+  - Từ chối quyền micro làm hộp thoại hỏi lặp.
+  - Mật khẩu Wi-Fi lộ trong danh sách.
+  - Tên bộ lọc hiện dạng enum.
+
+### Xoá
+- `lib/services/history_service.dart` (thay bằng `ScanRepository` + `HistoryController`).
+
+## [1.0.0] – 2026-11
+
+- Phát hành đầu tiên:
+  - 5 chủ đề của Chủ đề 10 (Camera, Simple Barcode Scanner, Mobile Scanner, ML Kit Barcode, Document Scanner).
+  - Lịch sử SharedPreferences; giao diện Sáng/Tối.
+  - Bản web cho chủ đề 2; 41 test; GitHub Actions.
