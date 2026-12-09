@@ -66,7 +66,8 @@ if !T! GEQ 240 (
   echo [LỖI] Máy ảo khởi động quá 4 phút. Hãy kiểm tra cửa sổ emulator.
   endlocal & exit /b 1
 )
-timeout /t 2 /nobreak >nul
+REM ping thay cho timeout: timeout lỗi khi cửa sổ không có bàn phím (bị chuyển hướng đầu vào)
+ping -n 3 127.0.0.1 >nul
 goto waitboot
 
 :choose_device
