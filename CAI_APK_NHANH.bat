@@ -16,6 +16,8 @@ if not exist "%WORK%\ScanStudio.apk" (
   set "RC=1" & goto end
 )
 call "%~dp0tools\_pick_device.bat" || (set "RC=1" & goto end)
+for %%F in ("%WORK%\ScanStudio.apk") do echo File APK: ScanStudio.apk - build lúc %%~tF
+"%ADB%" -s %DEVICE% shell am force-stop com.hutech.scan_studio >nul 2>&1
 echo Đang cài ScanStudio.apk lên %DEVICE% ...
 "%ADB%" -s %DEVICE% install -r "%WORK%\ScanStudio.apk"
 if errorlevel 1 (
@@ -24,7 +26,9 @@ if errorlevel 1 (
   set "RC=1" & goto end
 )
 "%ADB%" -s %DEVICE% shell am start -n com.hutech.scan_studio/.MainActivity >nul
-echo [OK] Đã cài và mở Scan Studio.
+echo [OK] Đã cài và mở Scan Studio. Thông tin bản trên máy:
+"%ADB%" -s %DEVICE% shell dumpsys package com.hutech.scan_studio | findstr /c:"versionName" /c:"lastUpdateTime"
+echo Nếu APK cũ hơn mã nguồn, chạy BUILD_RELEASE.bat để build lại.
 goto end
 
 :end
