@@ -119,7 +119,7 @@ tools/                         phần dùng chung của các script .bat
 | Tài liệu | Nội dung |
 | --- | --- |
 | [BAO_CAO_GIUA_KY.md](docs/BAO_CAO_GIUA_KY.md) | Báo cáo giữa kỳ: phân tích, use case, hoạt động, tuần tự, lớp, ER, 5 chủ đề × 14 mục |
-| [SLIDE_CONTENT.md](docs/SLIDE_CONTENT.md) | Nội dung 15 slide thuyết trình + lời nói |
+| [SLIDE_CONTENT.md](docs/SLIDE_CONTENT.md) | Nội dung 15 slide giới thiệu sản phẩm + lời nói |
 | [DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) | Kịch bản demo 7 phút + phương án dự phòng |
 | [CAU_HOI_VAN_DAP.md](docs/CAU_HOI_VAN_DAP.md) | 36 câu hỏi vấn đáp có đáp án |
 | [ARCHITECTURE.md](docs/ARCHITECTURE.md) | Kiến trúc, vòng đời camera, nguyên tắc bảo mật |

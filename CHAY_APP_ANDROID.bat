@@ -19,7 +19,12 @@ call "%~dp0tools\_pick_device.bat" || (set "RC=1" & goto end)
 echo [2/3] Tải thư viện ^(flutter pub get^)...
 pushd "%WORK%\scan_studio"
 call flutter pub get || (echo [LỖI] Tải thư viện thất bại - kiểm tra mạng. & set "RC=1" & popd & goto end)
-echo [3/3] Build và chạy app ^(lần đầu có thể mất vài phút^)...
+REM Máy ảo bật nhanh (Quick Boot) khôi phục cả app bản cũ đang mở dở.
+REM Đóng nó lại để trong lúc build không nhầm bản cũ là bản mới.
+"%ADB%" -s %DEVICE% shell am force-stop com.hutech.scan_studio >nul 2>&1
+echo [3/3] Build và cài bản mới nhất ^(khoảng 1-3 phút^)...
+echo       App sẽ TỰ MỞ khi build xong - đừng mở app bằng tay trước lúc đó,
+echo       vì trên máy có thể vẫn còn bản cũ.
 echo       Trong lúc chạy: nhấn r = hot reload, R = hot restart, q = thoát.
 call flutter run -d %DEVICE%
 set "RC=%ERRORLEVEL%"
