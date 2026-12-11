@@ -140,7 +140,7 @@ tools/                         phần dùng chung của các script .bat
 Mỗi lần push lên `main` hoặc mở pull request, GitHub Actions chạy:
 - `flutter analyze` + `flutter test` cho app.
 - `analyze` + build web cho bản web.
-- `analyze` + `test` cho app BlueScan Pro.
+- `analyze` + `test` + build APK debug cho app BlueScan Pro.
 - Build APK release.
 
 APK nằm trong mục *Artifacts* của lần chạy. Push tag `v*` thì APK được gắn vào Release cùng tên.
