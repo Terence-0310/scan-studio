@@ -20,6 +20,7 @@ Bản đầy đủ: [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md). Trang này là b
 | 5 | Simple Barcode Scanner | Cảnh báo khi máy thiếu Play Services; demo bản web nếu máy không có Play Store |
 | 6 | Lịch sử | Tìm kiếm, lọc, chọn nhiều, xuất CSV |
 | 7 | Cài đặt → Chế độ báo cáo | 14 mục mỗi chủ đề, bảng so sánh, câu hỏi vấn đáp |
+| 8 | App BlueScan Pro (`bluescan_pro/`, phần của thành viên) | Mở trình quét simple_barcode_scanner; nhập tay mã vạch → tra tên sản phẩm (cần mạng), liên kết, QR thanh toán; lịch sử lọc/tìm, thống kê |
 
 ## Lưu ý kỹ thuật nên nói
 

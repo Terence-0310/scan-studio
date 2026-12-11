@@ -65,7 +65,7 @@
   </tr>
 </table>
 
-APK, video demo (6 phút 31 giây) và slide thuyết trình (PPTX/PDF) nằm trong [Release v2.0.0](https://github.com/Terence-0310/scan-studio/releases/tag/v2.0.0).
+APK, video demo (8 phút 24 giây, có cả app BlueScan Pro) và slide thuyết trình (PPTX/PDF) nằm trong [Release v2.0.0](https://github.com/Terence-0310/scan-studio/releases/tag/v2.0.0).
 
 ## Chạy nhanh trên Windows
 
