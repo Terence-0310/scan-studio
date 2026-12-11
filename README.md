@@ -94,6 +94,8 @@ flutter build apk --release
 
 Bản web của Simple Barcode Scanner: `cd simple_scanner_web && flutter run -d chrome`.
 
+App BlueScan Pro (simple_barcode_scanner, phần của thành viên NguyenThanhDat2059): `cd bluescan_pro && flutter run`. Xem [bluescan_pro/README.md](bluescan_pro/README.md).
+
 > `simple_barcode_scanner` (Android) và ML Kit Document Scanner cần module tải qua Google Play. Trên emulator image *Google APIs* (không có Play Store), app phát hiện điều này, giải thích lý do và gợi ý engine khác (ghi rõ là engine khác). App không bao giờ tự thay engine. Chi tiết: [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
 
 ## Kiến trúc
@@ -110,6 +112,7 @@ scan_studio/lib/
 scan_studio/test/              147 test (unit, repository, migration, widget...)
 scan_studio/integration_test/  test chạy trên emulator
 simple_scanner_web/            bản web của đề tài 2
+bluescan_pro/                  app BlueScan Pro của thành viên (simple_barcode_scanner)
 docs/                          tài liệu dự án (bên dưới)
 tools/                         phần dùng chung của các script .bat
 ```
@@ -137,6 +140,7 @@ tools/                         phần dùng chung của các script .bat
 Mỗi lần push lên `main` hoặc mở pull request, GitHub Actions chạy:
 - `flutter analyze` + `flutter test` cho app.
 - `analyze` + build web cho bản web.
+- `analyze` + `test` cho app BlueScan Pro.
 - Build APK release.
 
 APK nằm trong mục *Artifacts* của lần chạy. Push tag `v*` thì APK được gắn vào Release cùng tên.

@@ -57,6 +57,25 @@ jobs:
       - run: flutter analyze
       - run: flutter build web --release
 
+  bluescan:
+    name: Analyze & test (BlueScan Pro)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: bluescan_pro
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+
   build-apk:
     name: Build release APK
     needs: test

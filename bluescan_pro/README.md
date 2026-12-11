@@ -1,17 +1,26 @@
-# bluescan_pro
+# BlueScan Pro
 
-A new Flutter project.
+App Flutter quét mã vạch và QR bằng package [`simple_barcode_scanner`](https://pub.dev/packages/simple_barcode_scanner).
+Đây là phần của thành viên NguyenThanhDat2059 trong đề tài 10 (thư viện Simple Barcode Scanner),
+lấy từ nhánh `feature/simplebarcodescan_NTD`.
 
-## Getting Started
+## Tính năng
 
-This project is a starting point for a Flutter application.
+- Quét QR, mã vạch sản phẩm, hoặc nhập mã thủ công.
+- Tự phân loại mã: liên kết web, QR thanh toán (VietQR/EMVCo), mã vạch sản phẩm, văn bản.
+- Tra tên sản phẩm theo mã vạch qua Open Food Facts (cần Internet).
+- Lưu lịch sử quét bằng `shared_preferences`, có thống kê theo loại mã.
+- Mở liên kết, sao chép mã, xóa từng mục hoặc toàn bộ lịch sử.
 
-A few resources to get you started if this is your first Flutter project:
+## Chạy
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```bash
+cd bluescan_pro
+flutter pub get
+flutter run
+flutter test
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+`simple_barcode_scanner` trên Android cần Google Play Services. Trên emulator image
+*Google APIs* (không có Play Store) camera quét có thể không mở được; dùng máy thật
+hoặc chức năng nhập mã thủ công.
