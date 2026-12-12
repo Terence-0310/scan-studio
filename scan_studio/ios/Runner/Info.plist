@@ -26,6 +26,14 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Scan Studio cần dùng camera để chụp ảnh, quay video và quét mã QR, mã vạch, tài liệu.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Scan Studio cần dùng micro để ghi âm khi quay video.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Scan Studio cần truy cập thư viện ảnh để chọn ảnh có mã QR, mã vạch cần quét.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Scan Studio cần quyền lưu ảnh và video đã chụp vào thư viện ảnh.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
